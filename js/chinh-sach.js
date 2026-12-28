@@ -2,6 +2,7 @@
 {
 const fill = s => esc(s)
   .replaceAll("{phone}", esc(CONFIG.phone))
+  .replaceAll("{email}", esc(CONFIG.email))
   .replaceAll("{shipFee}", CONFIG.shipFee.toLocaleString("vi-VN") + "đ")
   .replaceAll("{freeShipQty}", CONFIG.freeShipQty);
 $("mucLuc").innerHTML = [{ id: "chu-so-huu", title: "Chủ sở hữu website" }, ...CONFIG.legal]
