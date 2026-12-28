@@ -117,7 +117,7 @@ const CONFIG = {
   // ---------- SIZE, CÁCH MUA, HỎI ĐÁP [MẪU] ----------
   sizes: [["Free size, chỉnh được phía sau","54 – 62 cm"]],
   steps: [["Chọn mẫu và màu","Bấm vào nón, chọn màu và số lượng."],["Để lại thông tin","Tên, số điện thoại, địa chỉ – không cần tạo tài khoản."],["MONOVNA gọi xác nhận","Shop gọi lại xác nhận đơn và thời gian giao."],["Nhận hàng, kiểm tra","Xem nón ưng rồi mới trả tiền cho shipper."]],
-  faqs: [["Phí giao hàng bao nhiêu?","Đơn 1 nón phí giao hàng 20.000đ. Đơn từ 2 nón trở lên được miễn phí giao hàng."],["Bao lâu thì nhận được hàng?","Nội thành TP.HCM thường 1–2 ngày, tỉnh khác 2–4 ngày tuỳ đơn vị vận chuyển."],["Có được xem hàng trước khi trả tiền không?","Có. Anh/chị được mở hộp kiểm tra nón rồi mới thanh toán cho shipper."],["Nón có bị chật với người đầu to không?","Khoá chỉnh phía sau nới được tới khoảng 62 cm. Nếu đầu lớn hơn, nhắn Zalo để shop tư vấn mẫu phù hợp."],["Đổi mẫu, đổi màu thế nào?","Trong 7 ngày, nón chưa qua sử dụng, còn tem – nhắn Zalo cho shop để được hướng dẫn đổi."]],
+  faqs: [["Phí giao hàng bao nhiêu?","Đơn 1 nón phí giao hàng 20.000đ. Đơn từ 2 nón trở lên được miễn phí giao hàng."],["Bao lâu thì nhận được hàng?","Nội thành TP.HCM 1–3 ngày, tỉnh khác 2–6 ngày kể từ khi shop xác nhận đơn."],["Có được xem hàng trước khi trả tiền không?","Có. Anh/chị được mở hộp kiểm tra nón rồi mới thanh toán cho shipper."],["Nón có bị chật với người đầu to không?","Khoá chỉnh phía sau nới được tới khoảng 62 cm. Nếu đầu lớn hơn, nhắn Zalo để shop tư vấn mẫu phù hợp."],["Đổi mẫu, đổi màu thế nào?","Trong 7 ngày, nón chưa qua sử dụng, còn tem – nhắn Zalo cho shop để được hướng dẫn đổi."]],
 
   // ---------- TRANG CHÍNH SÁCH ----------
   // sample:true = hiện nhãn "Nội dung mẫu" trên web. Xoá sample khi đã thay bằng chính sách thật.
@@ -132,9 +132,9 @@ const CONFIG = {
     { id:"phi-giao-hang", title:"Phí giao hàng", items:[
       "Đơn 1 nón: {shipFee}. Đơn từ {freeShipQty} nón trở lên: miễn phí giao hàng.",
       "Phí giao hàng hiện trong giỏ hàng trước khi khách bấm đặt." ] },
-    { id:"giao-hang", title:"Giao hàng", sample:true, items:[
+    { id:"giao-hang", title:"Giao hàng", items:[
       "Giao toàn quốc qua đơn vị vận chuyển.",
-      "Thời gian dự kiến: nội thành TP.HCM 1–2 ngày, tỉnh khác 2–4 ngày kể từ khi shop xác nhận đơn." ] },
+      "Thời gian dự kiến: nội thành TP.HCM 1–3 ngày, tỉnh khác 2–6 ngày kể từ khi shop xác nhận đơn." ] },
     { id:"doi-tra", title:"Đổi trả và hoàn tiền", sample:true, items:[
       "Đổi mẫu hoặc đổi màu trong 7 ngày kể từ ngày nhận, nón chưa qua sử dụng và còn tem.",
       "Shop nhận lại nón giao sai mẫu, sai màu, bị lỗi hoặc không đúng nội dung đã đăng trên web.",
