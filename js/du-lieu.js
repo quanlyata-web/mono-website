@@ -146,13 +146,12 @@ const CONFIG = {
     { id:"doi-hang", title:"Đổi hàng", items:[
       "Khách được đổi hàng trong 7 ngày kể từ ngày nhận.",
       "Đổi do lỗi (nón bị lỗi, giao sai mẫu hoặc sai màu): shop chịu phí giao hàng.",
-      "Đổi do khách muốn đổi mẫu hoặc đổi màu: khách chịu phí giao hàng." ] },
+      "Đổi do khách muốn đổi mẫu hoặc đổi màu: khách chịu phí giao hàng. Nón phải chưa qua sử dụng và còn tem." ] },
     { id:"hoan-tien", title:"Hoàn tiền", items:[
       "Nón bị lỗi, giao sai mẫu hoặc sai màu mà shop không còn hàng để đổi thì shop hoàn tiền cho khách.",
       "Shop hoàn tiền trong 3 ngày kể từ khi nhận lại nón và chịu phí gửi trả nón.",
       "Quy định này không làm giảm các quyền khác của khách theo pháp luật bảo vệ người tiêu dùng." ] },
-    { id:"doi-tra", title:"Điều kiện và cách yêu cầu đổi trả", sample:true, items:[
-      "Khi đổi theo ý khách, nón chưa qua sử dụng và còn tem.",
+    { id:"doi-tra", title:"Cách yêu cầu đổi trả", sample:true, items:[
       "Cách yêu cầu: nhắn Zalo {phone} kèm ảnh nón và số điện thoại đặt hàng.",
       "Shop xác nhận, nhận lại nón rồi giao nón đổi." ] },
     { id:"dieu-kien", title:"Điều kiện và giới hạn bán hàng", sample:true, items:[
@@ -174,7 +173,7 @@ const CONFIG = {
       "Nơi lưu: bảng tính Google của shop, chỉ mở cho người được phân quyền.",
       "Bên được tiếp cận: chủ hộ và người xử lý đơn của shop. Đơn vị vận chuyển SPX nhận tên, số điện thoại, địa chỉ để giao hàng.",
       "Khi shop bật công cụ đo quảng cáo của Facebook và TikTok, hai bên này nhận thông tin về lượt xem và lượt đặt hàng trên web.",
-      "Khách muốn xem, sửa, xoá hoặc hạn chế xử lý thông tin thì nhắn Zalo {phone}. Shop xác minh số điện thoại đặt hàng rồi thực hiện.",
+      "Khách muốn xem, sửa, xoá hoặc hạn chế xử lý thông tin thì nhắn Zalo {phone}. Shop xác minh số điện thoại đặt hàng rồi thực hiện trong 3 ngày.",
       "Khiếu nại về bảo mật được giải quyết theo mục Phản ánh và khiếu nại." ] },
     { id:"khieu-nai", title:"Phản ánh và khiếu nại", sample:true, items:[
       "Kênh tiếp nhận: Zalo và điện thoại {phone}, email {email}.",
