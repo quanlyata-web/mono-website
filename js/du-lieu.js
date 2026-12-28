@@ -13,7 +13,7 @@ const CONFIG = {
   shop: "Mono",
   phone: "0902 703 045",              // SĐT hiển thị
   zalo: "0902703045",                  // SĐT Zalo (không dấu cách)
-  messenger: "monovna",                  // username Fanpage, vd "mono.non" -> m.me/mono.non
+  messenger: "",                      // [CHƯA CÓ] tên hoặc ID fanpage, ví dụ "61574058930389"
   shopee: "",                          // [CHƯA CÓ] link shop Shopee
   tiktok: "",                          // [CHƯA CÓ] link TikTok Shop
   address: "TP. Hồ Chí Minh",
@@ -104,7 +104,7 @@ const CONFIG = {
       "Khách muốn xem, sửa hoặc xoá thông tin thì nhắn Zalo {phone}.",
       "[Cần bổ sung: lưu thông tin bao lâu, ai trong shop được xem, biện pháp bảo mật]" ] },
     { id:"khieu-nai", title:"Phản ánh và khiếu nại", sample:true, items:[
-      "Khách gửi phản ánh qua Zalo hoặc điện thoại {phone}, hoặc nhắn tin cho fanpage.",
+      "Khách gửi phản ánh qua Zalo hoặc điện thoại {phone}.",
       "[Cần bổ sung: thời hạn shop trả lời]" ] }
   ]
 };
