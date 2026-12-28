@@ -168,6 +168,8 @@ form textarea{min-height:76px;resize:vertical}
 /* chạy thử, chân trang, trang chính sách */
 .thu{background:#fff3d1;color:#111;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
 .thu[hidden]{display:none}
+.thu a{color:inherit}
+#f[hidden]{display:none}
 .card .pic img,#pm .pic img,.line .th img{width:100%;height:100%;object-fit:cover;display:block}
 .cat img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 footer ul{list-style:none;margin:4px 0;padding:0}

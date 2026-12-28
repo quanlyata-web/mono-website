@@ -5,9 +5,11 @@
    - Chỗ ghi [CHƯA CÓ] đang để trống, chờ bổ sung.
    ===================================================================== */
 const CONFIG = {
-  // true  = hiện dải vàng "BẢN CHẠY THỬ" và chặn Google tìm thấy trang.
-  // false = mở bán thật. Chỉ đổi khi hết [MẪU] và website đã được xác nhận thông báo.
+  // chayThu: true  = web chưa nhận đơn, giỏ hàng mời khách nhắn Zalo hoặc gọi shop. Đặt đơn thử bằng link có ?donthu=1.
+  //          false = nhận đơn thật. Chỉ đổi khi hết [MẪU] và website đã được xác nhận thông báo.
   chayThu: true,
+  // choGoogle: true = cho Google tìm thấy web, false = chặn Google.
+  choGoogle: true,
 
   // ---------- LIÊN HỆ ----------
   shop: "MONOVNA",
@@ -163,10 +165,8 @@ const CONFIG = {
       "Mục đích: xác nhận đơn, giao hàng, đổi trả và đánh giá hiệu quả quảng cáo.",
       "Nơi lưu: bảng tính Google của shop. Tên, số điện thoại, địa chỉ được chuyển cho đơn vị vận chuyển để giao hàng.",
       "Khi shop bật công cụ đo quảng cáo của Facebook và TikTok, hai bên này nhận thông tin về lượt xem và lượt đặt hàng trên web.",
-      "Khách muốn xem, sửa hoặc xoá thông tin thì nhắn Zalo {phone}.",
-      "[Cần bổ sung: lưu thông tin bao lâu, ai trong shop được xem, biện pháp bảo mật]" ] },
+      "Khách muốn xem, sửa hoặc xoá thông tin thì nhắn Zalo {phone}." ] },
     { id:"khieu-nai", title:"Phản ánh và khiếu nại", sample:true, items:[
-      "Khách gửi phản ánh qua Zalo hoặc điện thoại {phone}.",
-      "[Cần bổ sung: thời hạn shop trả lời]" ] }
+      "Khách gửi phản ánh qua Zalo hoặc điện thoại {phone}." ] }
   ]
 };

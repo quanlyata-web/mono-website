@@ -1,10 +1,13 @@
-/* Phần dùng chung cho mọi trang: liên hệ, chủ sở hữu, link chính sách, dải chạy thử */
+/* Phần dùng chung cho mọi trang: liên hệ, chủ sở hữu, link chính sách, dải báo chưa nhận đơn */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const zaloUrl = "https://zalo.me/" + CONFIG.zalo;
 
 if (CONFIG.chayThu) {
   $("thu").hidden = false;
+  $("thu").innerHTML = `Web chưa nhận đặt hàng trực tuyến. Mua nón: <a href="${esc(zaloUrl)}" target="_blank" rel="noopener">nhắn Zalo</a> hoặc <a href="tel:${esc(CONFIG.zalo)}">gọi ${esc(CONFIG.phone)}</a>.`;
+}
+if (!CONFIG.choGoogle) {
   const m = document.createElement("meta");
   m.name = "robots"; m.content = "noindex";
   document.head.append(m);
