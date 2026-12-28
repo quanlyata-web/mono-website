@@ -29,7 +29,7 @@ function cap(hex, o = {}) {
     <circle cx="78" cy="52" r="2.5" fill="${seam}"/><circle cx="130" cy="48" r="2.5" fill="${seam}"/>
     ${brim}
     <ellipse cx="${o.flat?108:106}" cy="${o.flat?17:25}" rx="7" ry="3.5" fill="${hex}"/><ellipse cx="${o.flat?108:106}" cy="${o.flat?17:25}" rx="7" ry="3.5" fill="rgba(0,0,0,.2)"/>
-    ${o.logo ? `<text x="110" y="72" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="15" fill="${light?"#111":"#fff"}" transform="rotate(-4 110 72)">mono</text>` : ""}
+    ${o.logo ? `<text x="110" y="72" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="15" fill="${light?"#111":"#fff"}" transform="rotate(-4 110 72)">MONOVNA</text>` : ""}
   </svg>`;
 }
 const photoOf = (p, c) => (p.photos && p.photos[c]) || p.photo;
@@ -202,7 +202,7 @@ $("f").addEventListener("submit", async e => {
   if (sent) { track("Lead", { value: t.total, currency: "VND" }); track("Purchase", { value: t.total, currency: "VND" }); }
   cart = []; save(); $("f").reset();
   $("lines").hidden = true; $("checkout").hidden = true; $("ok").hidden = false;
-  $("ok").innerHTML = (sent ? `<div class="big">✓</div><h3 style="font-size:26px">Mono đã nhận đơn của ${esc(ten)}</h3>
+  $("ok").innerHTML = (sent ? `<div class="big">✓</div><h3 style="font-size:26px">MONOVNA đã nhận đơn của ${esc(ten)}</h3>
     <p>Shop sẽ gọi số <b>${esc(sdt)}</b> để xác nhận trong giờ làm việc. Tổng thanh toán khi nhận hàng: <b>${vnd(t.total)}</b>.</p>`
     : `<h3 style="font-size:26px">Đơn thử, chưa gửi cho shop</h3>
     <p>Website đang chạy thử và chưa nối nơi nhận đơn. Muốn mua hàng, anh/chị nhắn Zalo cho shop. Tổng của đơn thử: <b>${vnd(t.total)}</b>.</p>`) +

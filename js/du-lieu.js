@@ -1,5 +1,5 @@
 /* =====================================================================
-   DỮ LIỆU CỦA SHOP MONO: chỉ cần sửa file này, không cần sửa file khác.
+   DỮ LIỆU CỦA SHOP MONOVNA: chỉ cần sửa file này, không cần sửa file khác.
    - Chữ và link nằm giữa hai dấu ngoặc kép "...", giữ nguyên dấu ngoặc và dấu phẩy.
    - Chỗ ghi [MẪU] là nội dung ví dụ, phải thay bằng thông tin thật.
    - Chỗ ghi [CHƯA CÓ] đang để trống, chờ bổ sung.
@@ -10,7 +10,7 @@ const CONFIG = {
   chayThu: true,
 
   // ---------- LIÊN HỆ ----------
-  shop: "Mono",
+  shop: "MONOVNA",
   phone: "0902 703 045",              // SĐT hiển thị
   zalo: "0902703045",                  // SĐT Zalo (không dấu cách)
   messenger: "",                      // [CHƯA CÓ] tên hoặc ID fanpage, ví dụ "61574058930389"
@@ -47,7 +47,7 @@ const CONFIG = {
       { id:"ms466", color:"xanhnhat", crop:[35.8,58.9,32.1] },
       { id:"ms331", color:"trangxanh", crop:[54.6,31.6,40.8] },
       { id:"ms466", color:"xanhdam", crop:[54.1,18.4,32.6] } ] },
-    { tag:"Ưu đãi giao hàng", title:"Mua 2 nón, miễn phí ship", text:"Chọn 2 mẫu bất kỳ, Mono giao tận nơi không tính phí giao hàng.", btn:"Chọn 2 nón", type:"Tất cả", bg:"#f3eade", items:[
+    { tag:"Ưu đãi giao hàng", title:"Mua 2 nón, miễn phí ship", text:"Chọn 2 mẫu bất kỳ, MONOVNA giao tận nơi không tính phí giao hàng.", btn:"Chọn 2 nón", type:"Tất cả", bg:"#f3eade", items:[
       { id:"ms468", color:"do", crop:[17.2,16.8,32.6] },
       { id:"ms468", color:"reu", crop:[16.8,57.9,32.9] },
       { id:"ms468", color:"den", crop:[57,16.8,32.6] } ] }
@@ -115,7 +115,7 @@ const CONFIG = {
 
   // ---------- SIZE, CÁCH MUA, HỎI ĐÁP [MẪU] ----------
   sizes: [["Free size, chỉnh được phía sau","54 – 62 cm"]],
-  steps: [["Chọn mẫu và màu","Bấm vào nón, chọn màu và số lượng."],["Để lại thông tin","Tên, số điện thoại, địa chỉ – không cần tạo tài khoản."],["Mono gọi xác nhận","Shop gọi lại xác nhận đơn và thời gian giao."],["Nhận hàng, kiểm tra","Xem nón ưng rồi mới trả tiền cho shipper."]],
+  steps: [["Chọn mẫu và màu","Bấm vào nón, chọn màu và số lượng."],["Để lại thông tin","Tên, số điện thoại, địa chỉ – không cần tạo tài khoản."],["MONOVNA gọi xác nhận","Shop gọi lại xác nhận đơn và thời gian giao."],["Nhận hàng, kiểm tra","Xem nón ưng rồi mới trả tiền cho shipper."]],
   faqs: [["Bao lâu thì nhận được hàng?","Nội thành TP.HCM thường 1–2 ngày, tỉnh khác 2–4 ngày tuỳ đơn vị vận chuyển."],["Có được xem hàng trước khi trả tiền không?","Có. Anh/chị được mở hộp kiểm tra nón rồi mới thanh toán cho shipper."],["Nón có bị chật với người đầu to không?","Khoá chỉnh phía sau nới được tới khoảng 62 cm. Nếu đầu lớn hơn, nhắn Zalo để shop tư vấn mẫu phù hợp."],["Đổi mẫu, đổi màu thế nào?","Trong 7 ngày, nón chưa qua sử dụng, còn tem – nhắn Zalo cho shop để được hướng dẫn đổi."]],
 
   // ---------- TRANG CHÍNH SÁCH ----------

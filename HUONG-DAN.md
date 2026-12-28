@@ -1,4 +1,4 @@
-# Hướng dẫn website bán nón Mono
+# Hướng dẫn website bán nón MONOVNA
 
 ## 1. Sửa thông tin shop
 
