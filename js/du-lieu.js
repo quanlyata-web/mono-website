@@ -37,10 +37,20 @@ const CONFIG = {
 
   // ---------- CHỮ QUẢNG CÁO TRÊN TRANG [MẪU] ----------
   announce: "Miễn phí giao hàng khi mua từ 2 nón · Kiểm tra hàng rồi mới trả tiền",
+  // items: 3 nón trên banner. id và color lấy từ danh sách sản phẩm, crop = [trái, trên, rộng] tính theo % của ảnh photo.
   slides: [
-    { title:"Nón kết đội hằng ngày.", text:"Free size 54 – 62 cm, nhiều mẫu, nhiều màu cho cả nam và nữ.", bg:"#f3efe8", cap:"#e5322d", btn:"Mua ngay" },
-    { title:"Nón jean", text:"Chất jean bụi bặm, dễ phối đồ hằng ngày.", bg:"#e3edf6", cap:"#23426b", btn:"Xem bộ sưu tập", type:"Jean" },
-    { title:"Mua 2 nón, miễn phí giao hàng", text:"Chọn 2 mẫu bất kỳ, Mono giao tận nơi không tính phí ship.", bg:"#fdeae7", cap:"#151515", btn:"Chọn 2 nón" }
+    { tag:"Hàng mới về", title:"Cá tính từ chiếc nón", text:"Snapback và kaki phối lưới, đội thoáng, hợp phong cách đường phố.", btn:"Xem hàng mới", type:"Tất cả", bg:"#e8eaee", items:[
+      { id:"ms476", color:"trang", crop:[0.3,34.5,32.6] },
+      { id:"ms475", color:"den", crop:[3.9,11.8,45.5] },
+      { id:"ms476", color:"ranri", crop:[67,17.8,32.6] } ] },
+    { tag:"Bộ sưu tập Jean", title:"Chất jean, đội là hợp", text:"Nón jean bụi bặm, dễ phối với áo thun, sơ mi hay áo khoác.", btn:"Xem nón jean", type:"Jean", bg:"#dce8f2", items:[
+      { id:"ms466", color:"xanhnhat", crop:[35.8,58.9,32.1] },
+      { id:"ms331", color:"trangxanh", crop:[54.6,31.6,40.8] },
+      { id:"ms466", color:"xanhdam", crop:[54.1,18.4,32.6] } ] },
+    { tag:"Ưu đãi giao hàng", title:"Mua 2 nón, miễn phí ship", text:"Chọn 2 mẫu bất kỳ, Mono giao tận nơi không tính phí giao hàng.", btn:"Chọn 2 nón", type:"Tất cả", bg:"#f3eade", items:[
+      { id:"ms468", color:"do", crop:[17.2,16.8,32.6] },
+      { id:"ms468", color:"reu", crop:[16.8,57.9,32.9] },
+      { id:"ms468", color:"den", crop:[57,16.8,32.6] } ] }
   ],
   policies: [["Miễn phí giao hàng","Cho đơn từ 2 nón"],["Kiểm tra trước khi nhận","Ưng mới trả tiền"],["Đổi mẫu trong 7 ngày","Nón chưa qua sử dụng"],["Tư vấn qua Zalo","Chọn mẫu, chọn size"]],
 

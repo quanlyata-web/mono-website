@@ -46,11 +46,17 @@ const capOf = (p, c) => hasCrop(p, c) ? cropOf(p, c) : photoOf(p, c) ? `<img src
 
 /* liên hệ */
 $("ann").textContent = CONFIG.announce;
+const slideTile = ({ id, color, crop: [x, y, w] }) => {
+  const p = P[id], pct = n => (n / w * 100).toFixed(2) + "%", h = w * 1.25;
+  return `<button class="tile" data-p="${id}" data-c="${color}" aria-label="Xem ${esc(p.name)}, màu ${esc(CONFIG.colors[color][0])}, ${vnd(p.price)}">
+    <img src="${esc(p.photo.replace("1200:1200", "1600:1600"))}" referrerpolicy="no-referrer" alt="" style="width:${pct(100)};left:${pct(-x)};top:${(-y / h * 100).toFixed(2)}%">
+    <span>${vnd(p.price)}</span></button>`;
+};
 $("slider").innerHTML = CONFIG.slides.map((x,i) => `<div class="slide" style="background:${x.bg}" aria-label="Banner ${i+1}"><div class="w">
-  <div>${i ? `<h2>${esc(x.title)}</h2>` : `<h1>${esc(x.title)}</h1>`}<p>${esc(x.text)}</p>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#shop" data-type="${esc(x.type||"")}">${esc(x.btn)}</a>${i ? "" : `<a class="btn o" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>`}</div></div>
-  <div class="art">${cap(x.cap, { logo:true, label:"Mono" })}</div></div></div>`).join("");
-$("slider").addEventListener("click", e => { const a = e.target.closest("[data-type]"); if (a && a.dataset.type) { filter = a.dataset.type; drawGrid(); } });
+  <div class="txt"><span class="eyebrow">${esc(x.tag)}</span>${i ? `<h2>${esc(x.title)}</h2>` : `<h1>${esc(x.title)}</h1>`}<p>${esc(x.text)}</p>
+  <a class="btn" href="#shop" data-type="${esc(x.type)}">${esc(x.btn)}</a></div>
+  <div class="tiles">${x.items.map(slideTile).join("")}</div></div></div>`).join("");
+$("slider").addEventListener("click", e => { const t = e.target.closest("[data-p]"); if (t) return openP(t.dataset.p, t.dataset.c); const a = e.target.closest("[data-type]"); if (a && a.dataset.type) { filter = a.dataset.type; drawGrid(); } });
 const slides = [...$("slider").children];
 let si = 0;
 const go = i => { si = (i + slides.length) % slides.length; $("slider").scrollTo({ left: slides[si].offsetLeft, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
