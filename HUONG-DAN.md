@@ -1,0 +1,42 @@
+# Hướng dẫn website bán nón MONOVNA
+
+## 1. Sửa thông tin shop
+
+Mọi thông tin nằm trong một file: `js/du-lieu.js`. Chỗ ghi `[MẪU]` là nội dung ví dụ cần thay, chỗ ghi `[CHƯA CÓ]` đang để trống.
+
+Sửa ngay trên GitHub:
+1. Mở `js/du-lieu.js`, bấm biểu tượng cây bút ở góc phải.
+2. Sửa chữ nằm giữa hai dấu ngoặc kép. Giữ nguyên dấu ngoặc và dấu phẩy.
+3. Bấm **Commit changes**.
+
+Thêm ảnh thật:
+1. Mở thư mục `images`, bấm **Add file → Upload files**, kéo ảnh vào. Đặt tên không dấu, ví dụ `ms431-den.jpg`.
+2. Trong `js/du-lieu.js`, sửa `photo` của mẫu nón thành `photo:"images/ms431.jpg"` (một ảnh chung), hoặc thêm `photos: { den: "images/ms431-den.jpg" }` (ảnh riêng từng màu). Khi đổi `photo` sang ảnh khác thì xoá phần `crops` và `trim` của mẫu đó.
+
+Báo hết hàng: thêm màu đã hết vào `out`, ví dụ `out:["den"]`.
+
+## 2. Cho đơn hàng đổ về Google Sheet
+
+1. Mở Google Sheet nhận đơn. Giữ Sheet ở chế độ riêng tư vì có thông tin khách hàng.
+2. Vào **Tiện ích mở rộng → Apps Script**. Xoá hết mã có sẵn, dán toàn bộ nội dung file `google-sheet-nhan-don.gs`, bấm biểu tượng **Lưu**.
+3. Ở ô chọn hàm phía trên, chọn `thuNhanDon`, bấm **Chạy**, rồi cấp quyền bằng tài khoản Google của shop. Mở lại Sheet, thấy dòng "ĐƠN THỬ" là đúng.
+4. Bấm **Triển khai → Tùy chọn triển khai mới**, chọn loại **Ứng dụng web**. Thực thi với tư cách **Tôi**, người có quyền truy cập **Bất kỳ ai**, rồi bấm **Triển khai**.
+5. Chép URL ứng dụng web, có dạng `https://script.google.com/macros/s/.../exec`. Mở thử URL, thấy "Link nhận đơn đang hoạt động." là đúng.
+6. Dán URL vào `sheetUrl` trong `js/du-lieu.js`.
+7. Đặt một đơn thử trên web và mở Sheet xem có dòng mới không. Web không biết được khi đoạn mã trong Sheet bị lỗi, nên bước này bắt buộc.
+
+Khi sửa đoạn mã về sau: **Triển khai → Quản lý các tùy chọn triển khai → biểu tượng bút → Phiên bản mới → Triển khai**. Làm vậy thì URL giữ nguyên.
+
+## 3. Đo quảng cáo
+
+- Điền ID vào `fbPixel` và `tiktokPixel` trong `js/du-lieu.js`.
+- Gắn UTM vào link quảng cáo, ví dụ `https://ten-mien.vn/?utm_source=facebook&utm_campaign=non-tron&utm_content=video1`. Cột "Nguồn" trong Sheet cho biết đơn đến từ quảng cáo nào.
+
+## 4. Trước khi mở bán
+
+- [ ] Không còn chỗ nào ghi `[MẪU]`, `[CHƯA CÓ]`, `[Cần bổ sung]` hoặc `sample:true` trong `js/du-lieu.js`.
+- [ ] Ảnh nón đã chép vào thư mục `images`, không còn link `ibyteimg.com` (máy chủ của TikTok).
+- [ ] Giá và tình trạng còn hàng đã đối chiếu lại với shop.
+- [ ] Đơn thử đã về Google Sheet.
+- [ ] Website đã được xác nhận thông báo theo Điều 14 Luật Thương mại điện tử 122/2025/QH15 và Điều 23 Nghị định 248/2026/NĐ-CP.
+- [ ] Đổi `chayThu: true` thành `chayThu: false`.

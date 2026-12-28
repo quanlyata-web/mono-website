@@ -1,0 +1,25 @@
+/* Phần dùng chung cho mọi trang: liên hệ, chủ sở hữu, link chính sách, dải chạy thử */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const zaloUrl = "https://zalo.me/" + CONFIG.zalo;
+
+if (CONFIG.chayThu) {
+  $("thu").hidden = false;
+  const m = document.createElement("meta");
+  m.name = "robots"; m.content = "noindex";
+  document.head.append(m);
+}
+
+const ownerRows = [["Tên", CONFIG.owner.name], ["Người đại diện", CONFIG.owner.represent], ["Địa chỉ", CONFIG.owner.address], ["Mã số thuế", CONFIG.owner.taxCode]]
+  .map(([k, v]) => `<p>${k}: ${v ? esc(v) : "đang cập nhật"}</p>`).join("");
+$("fOwner").innerHTML = ownerRows;
+$("fPhone").textContent = "Điện thoại/Zalo: " + CONFIG.phone;
+$("fAddr").textContent = CONFIG.address;
+$("fPolicies").innerHTML = CONFIG.legal.map(p => `<li><a href="chinh-sach.html#${esc(p.id)}">${esc(p.title)}</a></li>`).join("");
+$("fLinks").innerHTML = [
+  ["Zalo", zaloUrl],
+  CONFIG.messenger && ["Fanpage", "https://www.facebook.com/" + CONFIG.messenger],
+  CONFIG.messenger && ["Messenger", "https://m.me/" + CONFIG.messenger],
+  CONFIG.shopee && ["Shopee", CONFIG.shopee],
+  CONFIG.tiktok && ["TikTok", CONFIG.tiktok]
+].filter(Boolean).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(" · ");
