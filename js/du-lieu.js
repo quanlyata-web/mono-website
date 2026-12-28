@@ -39,7 +39,7 @@ const CONFIG = {
   announce: "Miễn phí giao hàng khi mua từ 2 nón · Kiểm tra hàng rồi mới trả tiền",
   // items: 3 nón trên banner. id và color lấy từ danh sách sản phẩm, crop = [trái, trên, rộng] tính theo % của ảnh photo.
   slides: [
-    { tag:"Hàng mới về", title:"Cá tính từ chiếc nón", text:"Snapback và kaki phối lưới, đội thoáng, hợp phong cách đường phố.", btn:"Xem hàng mới", type:"Tất cả", bg:"#e8eaee", items:[
+    { tag:"Hàng mới về", title:"Cá tính từ chiếc nón", text:"Snapback và kaki phối lưới, đội thoáng, hợp phong cách đường phố.", btn:"Xem hàng mới", type:"Tất cả", bg:"#eceef1", items:[
       { id:"ms476", color:"trang", crop:[0.3,34.5,32.6] },
       { id:"ms475", color:"den", crop:[3.9,11.8,45.5] },
       { id:"ms476", color:"ranri", crop:[67,17.8,32.6] } ] },
