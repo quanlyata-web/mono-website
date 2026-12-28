@@ -23,7 +23,7 @@ Báo hết hàng: thêm màu đã hết vào `out`, ví dụ `out:["den"]`.
 4. Bấm **Triển khai → Tùy chọn triển khai mới**, chọn loại **Ứng dụng web**. Thực thi với tư cách **Tôi**, người có quyền truy cập **Bất kỳ ai**, rồi bấm **Triển khai**.
 5. Chép URL ứng dụng web, có dạng `https://script.google.com/macros/s/.../exec`. Mở thử URL, thấy "Link nhận đơn đang hoạt động." là đúng.
 6. Dán URL vào `sheetUrl` trong `js/du-lieu.js`.
-7. Mở web bằng link có `?donthu=1` ở cuối, ví dụ `https://monovna.vn/?donthu=1` (khi còn chạy thử, web chỉ nhận đơn từ link này). Đặt một đơn thử và mở Sheet xem có dòng mới không. Web chỉ báo đặt hàng thành công khi Sheet trả lời "ok".
+7. Mở web bằng link có `?donthu=1` ở cuối, ví dụ `https://monovna.vn/?donthu=1` (khi `chayThu: true`, web chỉ nhận đơn từ link này). Đặt một đơn thử và mở Sheet xem có dòng mới không. Web chỉ báo đặt hàng thành công khi Sheet trả lời "ok".
 
 Khi sửa đoạn mã về sau: **Triển khai → Quản lý các tùy chọn triển khai → biểu tượng bút → Phiên bản mới → Triển khai**. Làm vậy thì URL giữ nguyên.
 
@@ -54,7 +54,7 @@ Nối tên miền monovna.vn (đã mua ở iNET):
 - [ ] Giá và tình trạng còn hàng đã đối chiếu lại với shop.
 - [ ] Đơn thử đã về Google Sheet, giờ ghi đúng, và đã xoá các dòng đơn thử.
 - [ ] Website đã được xác nhận thông báo theo Điều 14 Luật Thương mại điện tử 122/2025/QH15 và Điều 23 Nghị định 248/2026/NĐ-CP.
-- [ ] Đổi `chayThu: true` thành `chayThu: false`.
+- [ ] Đổi `chayThu: true` thành `chayThu: false` để web nhận đơn thật.
 
 ## 6. Các trang con và Google
 
@@ -65,4 +65,4 @@ Thêm trang cho một nhóm mới:
 2. Thêm một dòng vào `TRANG_NHOM` trong `js/khung.js`, một dòng vào `sitemap.xml` và một dòng vào `.assetsignore`.
 3. Muốn hiện trên menu đầu trang thì thêm link vào thẻ `<nav>` của các file `.html`.
 
-Khi `chayThu: true`, mọi trang đều chặn Google. `robots.txt` vẫn cho Google đọc trang, vì Google phải đọc được trang mới thấy dấu chặn.
+Google tìm thấy web khi `choGoogle: true` trong `js/du-lieu.js`; đổi thành `false` thì mọi trang đều chặn Google. Việc này không phụ thuộc `chayThu` (nhận đơn hay chưa). `robots.txt` vẫn cho Google đọc trang, vì Google phải đọc được trang mới thấy dấu chặn.

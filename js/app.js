@@ -11,6 +11,11 @@ document.body.insertAdjacentHTML("beforeend", `<div class="float" id="float"></d
     <div id="lines"></div>
     <div id="checkout">
       <div id="sums" style="margin-top:12px"></div>
+      <div id="chuaNhan" hidden>
+        <p class="note">Web chưa nhận đặt hàng trực tuyến. Anh/chị nhắn Zalo hoặc gọi shop, cho biết mẫu và màu trong giỏ để shop tư vấn và lên đơn.</p>
+        <a class="btn r" id="nhanZalo" style="width:100%" target="_blank" rel="noopener">Nhắn Zalo cho shop</a>
+        <a class="btn o" id="goiShop" style="width:100%;margin-top:8px"></a>
+      </div>
       <form id="f" novalidate>
         <label for="ten">Họ tên</label><input id="ten" name="ten" autocomplete="name" required>
         <label for="sdt">Số điện thoại</label><input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required>
@@ -218,15 +223,18 @@ $("closeCart").onclick = hideAll;
 /* đặt hàng */
 const utm = (() => { const q = new URLSearchParams(location.search); const v = ["utm_source","utm_campaign","utm_content"].map(k => q.get(k)).filter(Boolean).join(" / ");
   try { if (v) sessionStorage.setItem("mono-utm", v); return v || sessionStorage.getItem("mono-utm") || ""; } catch { return v; } })();
-// bản chạy thử chỉ nhận đơn khi mở bằng link có ?donthu=1, để không ghi thông tin của khách lạ
+// khi web chưa nhận đơn, chỉ nhận đơn thử khi mở bằng link có ?donthu=1, để không ghi thông tin của khách lạ
 const donThu = (() => { const on = new URLSearchParams(location.search).get("donthu") === "1";
   try { if (on) sessionStorage.setItem("mono-donthu", "1"); return on || sessionStorage.getItem("mono-donthu") === "1"; } catch { return on; } })();
+const chuaNhan = CONFIG.chayThu && !donThu;
+$("f").hidden = chuaNhan; $("chuaNhan").hidden = !chuaNhan;
+$("nhanZalo").href = zaloUrl; $("goiShop").href = "tel:" + CONFIG.zalo; $("goiShop").textContent = "Gọi " + CONFIG.phone;
 $("f").addEventListener("submit", async e => {
   e.preventDefault();
   const ten = $("ten").value.trim(), sdt = $("sdt").value.replace(/[\s.\-]/g,"").replace(/^\+84/,"0"), diachi = $("diachi").value.trim();
   const bad = !ten ? ["ten","Vui lòng nhập họ tên."] : !/^0(3|5|7|8|9)\d{8}$/.test(sdt) ? ["sdt","Số điện thoại chưa đúng (10 số, bắt đầu bằng 03, 05, 07, 08, 09)."] : diachi.length < 8 ? ["diachi","Vui lòng nhập địa chỉ đầy đủ để shop giao hàng."] : null;
   if (bad) { $("err").textContent = bad[1]; $(bad[0]).focus(); return; }
-  if (CONFIG.chayThu && !donThu) { $("err").textContent = "Website đang chạy thử nên chưa nhận đơn. Muốn mua hàng, anh/chị nhắn Zalo hoặc gọi " + CONFIG.phone + "."; return; }
+  if (chuaNhan) { $("err").textContent = "Web chưa nhận đặt hàng trực tuyến. Muốn mua hàng, anh/chị nhắn Zalo hoặc gọi " + CONFIG.phone + "."; return; }
   if (!CONFIG.sheetUrl && !CONFIG.chayThu) { $("err").textContent = "Chưa đặt được hàng trên web. Anh/chị nhắn Zalo " + CONFIG.phone + " để shop lên đơn."; return; }
   $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Đang gửi đơn…";
   const t = totals();
@@ -244,7 +252,7 @@ $("f").addEventListener("submit", async e => {
   cart = []; save(); $("f").reset();
   $("lines").hidden = true; $("checkout").hidden = true; $("ok").hidden = false;
   $("ok").innerHTML = (sent && CONFIG.chayThu ? `<div class="big">✓</div><h3 style="font-size:26px">Đơn thử đã về bảng của shop</h3>
-    <p>Website đang chạy thử nên shop chưa giao đơn này. Muốn mua hàng, anh/chị nhắn Zalo cho shop. Tổng của đơn thử: <b>${vnd(t.total)}</b>.</p>`
+    <p>Web chưa nhận đặt hàng trực tuyến nên shop không giao đơn này. Muốn mua hàng, anh/chị nhắn Zalo cho shop. Tổng của đơn thử: <b>${vnd(t.total)}</b>.</p>`
     : sent ? `<div class="big">✓</div><h3 style="font-size:26px">MONOVNA đã nhận đơn của ${esc(ten)}</h3>
     <p>Shop sẽ gọi số <b>${esc(sdt)}</b> để xác nhận trong giờ làm việc. Tổng thanh toán khi nhận hàng: <b>${vnd(t.total)}</b>.</p>`
     : `<h3 style="font-size:26px">Đơn thử, chưa gửi cho shop</h3>
