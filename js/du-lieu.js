@@ -12,18 +12,19 @@ const CONFIG = {
   // ---------- LIÊN HỆ ----------
   shop: "MONOVNA",
   phone: "0902 703 045",              // SĐT hiển thị
+  email: "quanly.monoshop@gmail.com",
   zalo: "0902703045",                  // SĐT Zalo (không dấu cách)
   messenger: "",                      // [CHƯA CÓ] tên hoặc ID fanpage, ví dụ "61574058930389"
   shopee: "",                          // [CHƯA CÓ] link shop Shopee
   tiktok: "",                          // [CHƯA CÓ] link TikTok Shop
   address: "TP. Hồ Chí Minh",
 
-  // ---------- CHỦ SỞ HỮU WEBSITE [CHƯA CÓ] ----------
+  // ---------- CHỦ SỞ HỮU WEBSITE ----------
   owner: {
-    name: "",                          // tên hộ kinh doanh, công ty hoặc cá nhân
-    represent: "",                     // người đại diện
-    address: "",                       // địa chỉ đầy đủ
-    taxCode: ""                        // mã số thuế
+    name: "HỘ KINH DOANH THỜI TRANG MONO", // tên hộ kinh doanh, công ty hoặc cá nhân
+    represent: "",                     // [CHƯA CÓ] người đại diện
+    address: "Số 98 đường B1, Khu đô thị Đông Tăng Long, Phường Long Phước, Thành phố Hồ Chí Minh",
+    taxCode: ""                        // [CHƯA CÓ] mã số thuế, chỉ hiện ở trang chính sách
   },
 
   // ---------- NHẬN ĐƠN VÀ QUẢNG CÁO ----------
