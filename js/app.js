@@ -190,19 +190,22 @@ $("f").addEventListener("submit", async e => {
   if (!CONFIG.sheetUrl && !CONFIG.chayThu) { $("err").textContent = "Chưa đặt được hàng trên web. Anh/chị nhắn Zalo " + CONFIG.phone + " để shop lên đơn."; return; }
   $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Đang gửi đơn…";
   const t = totals();
-  const order = { thoiGian: new Date().toLocaleString("vi-VN"), ten, sdt, diachi, ghichu: $("ghichu").value.trim(),
+  const order = { thoiGian: new Date().toLocaleString("vi-VN"), ten, sdt, diachi, ghichu: (CONFIG.chayThu ? "[ĐƠN THỬ] " : "") + $("ghichu").value.trim(),
     sanPham: cart.map(l => `${P[l.id].name} - ${CONFIG.colors[l.color][0]} x${l.qty}`).join("; "),
     soLuong: t.q, tamTinh: t.sub, phiShip: t.ship, tong: t.total, nguon: utm || document.referrer || "Trực tiếp" };
   let sent = false;
   if (CONFIG.sheetUrl) {
-    try { await fetch(CONFIG.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) }); sent = true; } catch {}
+    // đọc câu trả lời của Google Sheet: chỉ "ok" mới tính là đã ghi đơn
+    try { const r = await fetch(CONFIG.sheetUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) }); sent = (await r.text()).trim() === "ok"; } catch {}
   }
   $("send").disabled = false; $("send").textContent = "Đặt hàng – thanh toán khi nhận";
-  if (CONFIG.sheetUrl && !sent) { $("err").textContent = "Mạng đang lỗi, đơn chưa gửi được. Anh/chị thử lại hoặc nhắn Zalo " + CONFIG.phone + "."; return; }
-  if (sent) { track("Lead", { value: t.total, currency: "VND" }); track("Purchase", { value: t.total, currency: "VND" }); }
+  if (CONFIG.sheetUrl && !sent) { $("err").textContent = "Shop chưa ghi nhận được đơn. Anh/chị nhắn Zalo hoặc gọi " + CONFIG.phone + " để shop kiểm tra và lên đơn."; return; }
+  if (sent && !CONFIG.chayThu) { track("Lead", { value: t.total, currency: "VND" }); track("Purchase", { value: t.total, currency: "VND" }); }
   cart = []; save(); $("f").reset();
   $("lines").hidden = true; $("checkout").hidden = true; $("ok").hidden = false;
-  $("ok").innerHTML = (sent ? `<div class="big">✓</div><h3 style="font-size:26px">MONOVNA đã nhận đơn của ${esc(ten)}</h3>
+  $("ok").innerHTML = (sent && CONFIG.chayThu ? `<div class="big">✓</div><h3 style="font-size:26px">Đơn thử đã về bảng của shop</h3>
+    <p>Website đang chạy thử nên shop chưa giao đơn này. Muốn mua hàng, anh/chị nhắn Zalo cho shop. Tổng của đơn thử: <b>${vnd(t.total)}</b>.</p>`
+    : sent ? `<div class="big">✓</div><h3 style="font-size:26px">MONOVNA đã nhận đơn của ${esc(ten)}</h3>
     <p>Shop sẽ gọi số <b>${esc(sdt)}</b> để xác nhận trong giờ làm việc. Tổng thanh toán khi nhận hàng: <b>${vnd(t.total)}</b>.</p>`
     : `<h3 style="font-size:26px">Đơn thử, chưa gửi cho shop</h3>
     <p>Website đang chạy thử và chưa nối nơi nhận đơn. Muốn mua hàng, anh/chị nhắn Zalo cho shop. Tổng của đơn thử: <b>${vnd(t.total)}</b>.</p>`) +

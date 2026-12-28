@@ -17,13 +17,13 @@ Báo hết hàng: thêm màu đã hết vào `out`, ví dụ `out:["den"]`.
 
 ## 2. Cho đơn hàng đổ về Google Sheet
 
-1. Mở Google Sheet nhận đơn. Giữ Sheet ở chế độ riêng tư vì có thông tin khách hàng.
+1. Mở Google Sheet nhận đơn. Giữ Sheet ở chế độ riêng tư vì có thông tin khách hàng. Vào **Tệp → Cài đặt**, chọn múi giờ **(GMT+07:00) Hồ Chí Minh** để giờ đặt hàng ghi đúng.
 2. Vào **Tiện ích mở rộng → Apps Script**. Xoá hết mã có sẵn, dán toàn bộ nội dung file `google-sheet-nhan-don.gs`, bấm biểu tượng **Lưu**.
 3. Ở ô chọn hàm phía trên, chọn `thuNhanDon`, bấm **Chạy**, rồi cấp quyền bằng tài khoản Google của shop. Mở lại Sheet, thấy dòng "ĐƠN THỬ" là đúng.
 4. Bấm **Triển khai → Tùy chọn triển khai mới**, chọn loại **Ứng dụng web**. Thực thi với tư cách **Tôi**, người có quyền truy cập **Bất kỳ ai**, rồi bấm **Triển khai**.
 5. Chép URL ứng dụng web, có dạng `https://script.google.com/macros/s/.../exec`. Mở thử URL, thấy "Link nhận đơn đang hoạt động." là đúng.
 6. Dán URL vào `sheetUrl` trong `js/du-lieu.js`.
-7. Đặt một đơn thử trên web và mở Sheet xem có dòng mới không. Web không biết được khi đoạn mã trong Sheet bị lỗi, nên bước này bắt buộc.
+7. Đặt một đơn thử trên web và mở Sheet xem có dòng mới không. Web chỉ báo đặt hàng thành công khi Sheet trả lời "ok".
 
 Khi sửa đoạn mã về sau: **Triển khai → Quản lý các tùy chọn triển khai → biểu tượng bút → Phiên bản mới → Triển khai**. Làm vậy thì URL giữ nguyên.
 
@@ -37,6 +37,6 @@ Khi sửa đoạn mã về sau: **Triển khai → Quản lý các tùy chọn t
 - [ ] Không còn chỗ nào ghi `[MẪU]`, `[CHƯA CÓ]`, `[Cần bổ sung]` hoặc `sample:true` trong `js/du-lieu.js`.
 - [ ] Ảnh nón đã chép vào thư mục `images`, không còn link `ibyteimg.com` (máy chủ của TikTok).
 - [ ] Giá và tình trạng còn hàng đã đối chiếu lại với shop.
-- [ ] Đơn thử đã về Google Sheet.
+- [ ] Đơn thử đã về Google Sheet, giờ ghi đúng, và đã xoá các dòng đơn thử.
 - [ ] Website đã được xác nhận thông báo theo Điều 14 Luật Thương mại điện tử 122/2025/QH15 và Điều 23 Nghị định 248/2026/NĐ-CP.
 - [ ] Đổi `chayThu: true` thành `chayThu: false`.

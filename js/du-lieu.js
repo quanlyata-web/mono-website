@@ -26,10 +26,10 @@ const CONFIG = {
     taxCode: ""                        // mã số thuế
   },
 
-  // ---------- NHẬN ĐƠN VÀ QUẢNG CÁO [CHƯA CÓ] ----------
-  sheetUrl: "",                        // URL Google Apps Script (xem HUONG-DAN.md) – đơn sẽ đổ về Google Sheet
-  fbPixel: "",                         // ID Facebook Pixel, vd "123456789"
-  tiktokPixel: "",                     // ID TikTok Pixel
+  // ---------- NHẬN ĐƠN VÀ QUẢNG CÁO ----------
+  sheetUrl: "https://script.google.com/macros/s/AKfycbx0VRvzlA3HreSLxOhveYpQaeIGUFz8rKG2iT1Lyx4cCIJDb39TiO5wLuzAONQ55bC1ng/exec",                        // URL Google Apps Script (xem HUONG-DAN.md) – đơn sẽ đổ về Google Sheet
+  fbPixel: "",                         // [CHƯA CÓ] ID Facebook Pixel, vd "123456789"
+  tiktokPixel: "",                     // [CHƯA CÓ] ID TikTok Pixel
 
   // ---------- PHÍ GIAO HÀNG ----------
   // 1 nón: tính shipFee. Từ freeShipQty nón trở lên: miễn phí.
