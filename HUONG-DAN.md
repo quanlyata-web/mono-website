@@ -23,27 +23,29 @@ Báo hết hàng: thêm màu đã hết vào `out`, ví dụ `out:["den"]`.
 4. Bấm **Triển khai → Tùy chọn triển khai mới**, chọn loại **Ứng dụng web**. Thực thi với tư cách **Tôi**, người có quyền truy cập **Bất kỳ ai**, rồi bấm **Triển khai**.
 5. Chép URL ứng dụng web, có dạng `https://script.google.com/macros/s/.../exec`. Mở thử URL, thấy "Link nhận đơn đang hoạt động." là đúng.
 6. Dán URL vào `sheetUrl` trong `js/du-lieu.js`.
-7. Mở web bằng link có `?donthu=1` ở cuối, ví dụ `https://ten-mien.vn/?donthu=1` (khi còn chạy thử, web chỉ nhận đơn từ link này). Đặt một đơn thử và mở Sheet xem có dòng mới không. Web chỉ báo đặt hàng thành công khi Sheet trả lời "ok".
+7. Mở web bằng link có `?donthu=1` ở cuối, ví dụ `https://monovna.vn/?donthu=1` (khi còn chạy thử, web chỉ nhận đơn từ link này). Đặt một đơn thử và mở Sheet xem có dòng mới không. Web chỉ báo đặt hàng thành công khi Sheet trả lời "ok".
 
 Khi sửa đoạn mã về sau: **Triển khai → Quản lý các tùy chọn triển khai → biểu tượng bút → Phiên bản mới → Triển khai**. Làm vậy thì URL giữ nguyên.
 
 ## 3. Đo quảng cáo
 
 - Điền ID vào `fbPixel` và `tiktokPixel` trong `js/du-lieu.js`.
-- Gắn UTM vào link quảng cáo, ví dụ `https://ten-mien.vn/?utm_source=facebook&utm_campaign=non-tron&utm_content=video1`. Cột "Nguồn" trong Sheet cho biết đơn đến từ quảng cáo nào.
+- Gắn UTM vào link quảng cáo, ví dụ `https://monovna.vn/?utm_source=facebook&utm_campaign=non-tron&utm_content=video1`. Cột "Nguồn" trong Sheet cho biết đơn đến từ quảng cáo nào.
 
-## 4. Đưa web lên mạng (Cloudflare Pages) và nối tên miền iNET
+## 4. Đưa web lên mạng (Cloudflare) và nối tên miền iNET
 
 Đưa web lên:
-1. Đăng nhập https://dash.cloudflare.com, vào **Workers & Pages → Create application**. Ở cuối trang, bấm link chuyển sang **Pages** (**Get started** hoặc **Continue to Pages**), rồi chọn **Import an existing Git repository**.
-2. Chọn **GitHub**, cho phép Cloudflare đọc riêng kho `mono-website`, rồi bấm **Begin setup**.
-3. Project name: `monovna`. Production branch: `main`. Build command: `exit 0`. Build output directory: `/`.
-4. Bấm **Save and Deploy**. Web có địa chỉ dạng `https://monovna.pages.dev`. Từ đó, mỗi lần nhánh `main` thay đổi thì web tự cập nhật.
+1. Đăng nhập https://dash.cloudflare.com, vào **Workers & Pages → Create application → From Git repository → GitHub**.
+2. Cho phép Cloudflare đọc riêng kho `mono-website`, rồi chọn kho đó.
+3. Tên dự án: `mono-website` (phải trùng `name` trong `wrangler.jsonc`). Git branch: `main`. Build command: để trống. Deploy command: `npx wrangler deploy`. Root directory: để trống hoặc `/`.
+4. Bấm **Save and Deploy**. Web có địa chỉ kết thúc bằng `workers.dev`. Từ đó, mỗi lần nhánh `main` thay đổi thì web tự cập nhật.
 
-Nối tên miền (sau khi đã mua ở iNET):
-1. Trong cùng tài khoản Cloudflare đó, vào **Domains → Onboard a domain**, nhập tên miền, bấm **Continue**, chọn gói **Free**, xem qua bản ghi DNS rồi bấm **Continue**. Cloudflare cấp 2 nameserver.
+File `.assetsignore` quy định chỉ các trang web, `css`, `js` và `images` được đưa lên mạng. Thêm trang `.html` mới thì ghi thêm một dòng vào file này.
+
+Nối tên miền monovna.vn (đã mua ở iNET):
+1. Trong cùng tài khoản Cloudflare đó, vào **Domains → Onboard a domain**, nhập `monovna.vn`, bấm **Continue**, chọn gói **Free**. Ở bảng bản ghi DNS, xoá các dòng có sẵn của `monovna.vn` và `www` (trang tạm của iNET), rồi bấm **Continue**. Cloudflare cấp 2 nameserver.
 2. Ở iNET, nếu tên miền đang bật DNSSEC thì tắt trước. Mở chi tiết tên miền, khối **Nameserver và bản ghi → Cập nhật DNS**. Để trống ô **Tự động bật OneShield**, thay nameserver cũ bằng 2 nameserver của Cloudflare, bấm **Cập nhật DNS**. Thường mất vài phút đến vài giờ.
-3. Trong Cloudflare, mở dự án Pages → **Custom domains → Set up a custom domain**, nhập tên miền, bấm **Continue**. Làm lại một lần cho tên có `www`.
+3. Khi Cloudflare báo tên miền đã hoạt động, mở dự án `mono-website` → **Settings → Domains & Routes → Add → Custom Domain**, nhập `monovna.vn`, bấm **Add Custom Domain**. Làm lại một lần cho `www.monovna.vn`.
 
 ## 5. Trước khi mở bán
 
