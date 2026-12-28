@@ -10,9 +10,9 @@ if (CONFIG.chayThu) {
   document.head.append(m);
 }
 
-const ownerRows = [["Tên", CONFIG.owner.name], ["Người đại diện", CONFIG.owner.represent], ["Địa chỉ", CONFIG.owner.address], ["Mã số thuế", CONFIG.owner.taxCode]]
+const ownerRows = [["Tên", CONFIG.owner.name], ["Người đại diện", CONFIG.owner.represent], ["Địa chỉ", CONFIG.owner.address]]
   .map(([k, v]) => `<p>${k}: ${v ? esc(v) : "đang cập nhật"}</p>`).join("");
-$("fOwner").innerHTML = ownerRows;
+$("fOwner").innerHTML = ownerRows + `<p><a href="chinh-sach.html#chu-so-huu">Xem đầy đủ thông tin chủ sở hữu</a></p>`;
 $("fPhone").textContent = "Điện thoại/Zalo: " + CONFIG.phone;
 $("fMail").innerHTML = `Email: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
 $("fAddr").textContent = CONFIG.address;

@@ -24,7 +24,7 @@ const CONFIG = {
     name: "HỘ KINH DOANH THỜI TRANG MONO", // tên hộ kinh doanh, công ty hoặc cá nhân
     represent: "",                     // [CHƯA CÓ] người đại diện
     address: "Số 98 đường B1, Khu đô thị Đông Tăng Long, Phường Long Phước, Thành phố Hồ Chí Minh",
-    taxCode: ""                        // [CHƯA CÓ] mã số thuế
+    taxCode: ""                        // [CHƯA CÓ] mã số thuế, chỉ hiện ở trang chính sách
   },
 
   // ---------- NHẬN ĐƠN VÀ QUẢNG CÁO ----------
