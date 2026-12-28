@@ -182,11 +182,15 @@ $("closeCart").onclick = hideAll;
 /* đặt hàng */
 const utm = (() => { const q = new URLSearchParams(location.search); const v = ["utm_source","utm_campaign","utm_content"].map(k => q.get(k)).filter(Boolean).join(" / ");
   try { if (v) sessionStorage.setItem("mono-utm", v); return v || sessionStorage.getItem("mono-utm") || ""; } catch { return v; } })();
+// bản chạy thử chỉ nhận đơn khi mở bằng link có ?donthu=1, để không ghi thông tin của khách lạ
+const donThu = (() => { const on = new URLSearchParams(location.search).get("donthu") === "1";
+  try { if (on) sessionStorage.setItem("mono-donthu", "1"); return on || sessionStorage.getItem("mono-donthu") === "1"; } catch { return on; } })();
 $("f").addEventListener("submit", async e => {
   e.preventDefault();
   const ten = $("ten").value.trim(), sdt = $("sdt").value.replace(/[\s.\-]/g,"").replace(/^\+84/,"0"), diachi = $("diachi").value.trim();
   const bad = !ten ? ["ten","Vui lòng nhập họ tên."] : !/^0(3|5|7|8|9)\d{8}$/.test(sdt) ? ["sdt","Số điện thoại chưa đúng (10 số, bắt đầu bằng 03, 05, 07, 08, 09)."] : diachi.length < 8 ? ["diachi","Vui lòng nhập địa chỉ đầy đủ để shop giao hàng."] : null;
   if (bad) { $("err").textContent = bad[1]; $(bad[0]).focus(); return; }
+  if (CONFIG.chayThu && !donThu) { $("err").textContent = "Website đang chạy thử nên chưa nhận đơn. Muốn mua hàng, anh/chị nhắn Zalo hoặc gọi " + CONFIG.phone + "."; return; }
   if (!CONFIG.sheetUrl && !CONFIG.chayThu) { $("err").textContent = "Chưa đặt được hàng trên web. Anh/chị nhắn Zalo " + CONFIG.phone + " để shop lên đơn."; return; }
   $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Đang gửi đơn…";
   const t = totals();
