@@ -6,8 +6,8 @@
    ===================================================================== */
 const CONFIG = {
   // chayThu: true  = web chưa nhận đơn, giỏ hàng mời khách nhắn Zalo hoặc gọi shop. Đặt đơn thử bằng link có ?donthu=1.
-  //          false = nhận đơn thật. Chỉ đổi khi hết [MẪU] và website đã được xác nhận thông báo.
-  chayThu: true,
+  //          false = nhận đơn thật từ mọi khách. Muốn tạm ngừng nhận đơn thì đổi lại thành true.
+  chayThu: false,
   // choGoogle: true = cho Google tìm thấy web, false = chặn Google.
   choGoogle: true,
 
@@ -120,53 +120,68 @@ const CONFIG = {
   // ---------- SIZE, CÁCH MUA, HỎI ĐÁP [MẪU] ----------
   sizes: [["Free size, chỉnh được phía sau","54 – 62 cm"]],
   steps: [["Chọn mẫu và màu","Bấm vào nón, chọn màu và số lượng."],["Để lại thông tin","Tên, số điện thoại, địa chỉ – không cần tạo tài khoản."],["MONOVNA gọi xác nhận","Shop gọi lại xác nhận đơn và thời gian giao."],["Nhận hàng, kiểm tra","Xem nón ưng rồi mới trả tiền cho shipper."]],
-  faqs: [["Phí giao hàng bao nhiêu?","Đơn 1 nón phí giao hàng 20.000đ. Đơn từ 2 nón trở lên được miễn phí giao hàng."],["Bao lâu thì nhận được hàng?","Nội thành TP.HCM 1–3 ngày, tỉnh khác 2–6 ngày kể từ khi shop xác nhận đơn."],["Có được xem hàng trước khi trả tiền không?","Có. Anh/chị được mở hộp kiểm tra nón rồi mới thanh toán cho shipper."],["Nón có bị chật với người đầu to không?","Khoá chỉnh phía sau nới được tới khoảng 62 cm. Nếu đầu lớn hơn, nhắn Zalo để shop tư vấn mẫu phù hợp."],["Đổi mẫu, đổi màu thế nào?","Trong 7 ngày, nón chưa qua sử dụng, còn tem – nhắn Zalo cho shop để được hướng dẫn đổi. Đổi do lỗi thì shop chịu phí giao hàng, đổi theo ý khách thì khách chịu phí giao hàng."],["Nón lỗi hoặc giao sai mà shop hết hàng để đổi thì sao?","Shop hoàn tiền cho anh/chị trong 3 ngày kể từ khi nhận lại nón."]],
+  faqs: [["Phí giao hàng bao nhiêu?","Đơn 1 nón phí giao hàng 20.000đ. Đơn từ 2 nón trở lên được miễn phí giao hàng."],["Bao lâu thì nhận được hàng?","Nội thành TP.HCM 1–3 ngày, tỉnh khác 2–6 ngày kể từ khi shop xác nhận đơn."],["Có được xem hàng trước khi trả tiền không?","Có. Anh/chị được mở hộp kiểm tra nón rồi mới thanh toán cho shipper."],["Nón có bị chật với người đầu to không?","Khoá chỉnh phía sau nới được tới khoảng 62 cm. Nếu đầu lớn hơn, nhắn Zalo để shop tư vấn mẫu phù hợp."],["Đổi mẫu, đổi màu thế nào?","Trong 7 ngày, nón chưa qua sử dụng, còn tem – nhắn Zalo cho shop để được hướng dẫn đổi. Đổi do lỗi thì shop chịu phí giao hàng, đổi theo ý khách thì khách chịu phí giao hàng."],["Nón lỗi hoặc giao sai mà shop hết hàng để đổi thì sao?","Shop hoàn tiền cho anh/chị trong 3 ngày kể từ khi nhận lại nón và chịu phí gửi trả nón."]],
 
   // ---------- TRANG CHÍNH SÁCH ----------
   // sample:true = hiện nhãn "Nội dung mẫu" trên web. Xoá sample khi đã thay bằng chính sách thật.
-  // Dòng nào có {shipFee}, {freeShipQty}, {phone} thì web tự điền theo số ở trên.
+  // Dòng nào có {shipFee}, {freeShipQty}, {phone}, {email} thì web tự điền theo số ở trên.
   legal: [
-    { id:"gia", title:"Giá bán", sample:true, items:[
-      "Giá niêm yết là giá của một chiếc nón, tính bằng đồng Việt Nam, chưa gồm phí giao hàng.",
+    { id:"gia", title:"Giá bán", items:[
+      "Giá niêm yết là giá của một chiếc nón, tính bằng đồng Việt Nam, đã bao gồm thuế.",
+      "Giá chưa gồm phí giao hàng. Đơn 1 nón: {shipFee}. Đơn từ {freeShipQty} nón trở lên: miễn phí.",
       "Phí giao hàng và tổng tiền hiện trong giỏ hàng trước khi khách bấm đặt." ] },
     { id:"thanh-toan", title:"Thanh toán", sample:true, items:[
       "Thanh toán bằng tiền mặt khi nhận hàng (COD).",
-      "Khách được mở hộp kiểm tra nón trước khi trả tiền." ] },
+      "Khách được mở hộp kiểm tra nón trước khi trả tiền.",
+      "Khi hoàn tiền, shop chuyển khoản vào tài khoản ngân hàng khách cung cấp.",
+      "Website không có chương trình tích điểm." ] },
     { id:"phi-giao-hang", title:"Phí giao hàng", items:[
       "Đơn 1 nón: {shipFee}. Đơn từ {freeShipQty} nón trở lên: miễn phí giao hàng.",
       "Phí giao hàng hiện trong giỏ hàng trước khi khách bấm đặt." ] },
     { id:"giao-hang", title:"Giao hàng", items:[
-      "Giao toàn quốc qua đơn vị vận chuyển.",
+      "Giao toàn quốc qua đơn vị vận chuyển SPX.",
       "Thời gian dự kiến: nội thành TP.HCM 1–3 ngày, tỉnh khác 2–6 ngày kể từ khi shop xác nhận đơn." ] },
+    { id:"tinh-trang-don", title:"Theo dõi đơn hàng", sample:true, items:[
+      "SPX cung cấp thông tin tình trạng đơn hàng. Khách hỏi tình trạng đơn qua Zalo {phone}." ] },
     { id:"doi-hang", title:"Đổi hàng", items:[
       "Khách được đổi hàng trong 7 ngày kể từ ngày nhận.",
       "Đổi do lỗi (nón bị lỗi, giao sai mẫu hoặc sai màu): shop chịu phí giao hàng.",
       "Đổi do khách muốn đổi mẫu hoặc đổi màu: khách chịu phí giao hàng." ] },
     { id:"hoan-tien", title:"Hoàn tiền", items:[
       "Nón bị lỗi, giao sai mẫu hoặc sai màu mà shop không còn hàng để đổi thì shop hoàn tiền cho khách.",
-      "Shop hoàn tiền trong 3 ngày kể từ khi nhận lại nón.",
+      "Shop hoàn tiền trong 3 ngày kể từ khi nhận lại nón và chịu phí gửi trả nón.",
       "Quy định này không làm giảm các quyền khác của khách theo pháp luật bảo vệ người tiêu dùng." ] },
     { id:"doi-tra", title:"Điều kiện và cách yêu cầu đổi trả", sample:true, items:[
       "Khi đổi theo ý khách, nón chưa qua sử dụng và còn tem.",
       "Cách yêu cầu: nhắn Zalo {phone} kèm ảnh nón và số điện thoại đặt hàng.",
-      "Shop hoàn tiền bằng chuyển khoản vào tài khoản ngân hàng khách cung cấp." ] },
+      "Shop xác nhận, nhận lại nón rồi giao nón đổi." ] },
     { id:"dieu-kien", title:"Điều kiện và giới hạn bán hàng", sample:true, items:[
+      "Phạm vi giao hàng: toàn quốc. Đối tượng khách hàng: không giới hạn.",
       "Mỗi mẫu và màu đặt tối đa 20 chiếc trong một lần chọn. Mua nhiều hơn, khách nhắn Zalo {phone}.",
-      "Đơn chỉ được giao sau khi shop gọi xác nhận." ] },
+      "Khách đặt hàng trên website được cả ngày. Shop gọi xác nhận trước khi giao.",
+      "Shop có thể tạm ngừng nhận đơn khi hết hàng, bảo trì hoặc gặp sự kiện bất khả kháng, và báo cho khách đã đặt." ] },
     { id:"quyen-nghia-vu", title:"Quyền và nghĩa vụ của hai bên", sample:true, items:[
-      "Shop cung cấp đúng mẫu, màu, giá đã đăng và chịu trách nhiệm về hàng đã bán.",
-      "Khách cung cấp đúng tên, số điện thoại, địa chỉ để nhận hàng.",
+      "Shop cung cấp đúng mẫu, màu, giá đã đăng, chịu trách nhiệm về hàng đã bán, bảo vệ thông tin khách và giải quyết khiếu nại.",
+      "Khách cung cấp đúng tên, số điện thoại, địa chỉ để nhận hàng và thanh toán đủ khi nhận.",
       "Khách được huỷ đơn khi shop gọi xác nhận hoặc trước khi hàng được gửi đi." ] },
     { id:"thu-tu", title:"Thứ tự hiển thị sản phẩm", sample:true, items:[
       "Mặc định, nón hiện theo thứ tự shop sắp xếp. Khách có thể tự xếp lại theo giá.",
       "Mục \"Bán chạy nhất\" do shop chọn." ] },
     { id:"bao-mat", title:"Bảo mật thông tin khách hàng", sample:true, items:[
       "Thông tin thu thập khi đặt hàng: họ tên, số điện thoại, địa chỉ, ghi chú, sản phẩm đã đặt và nguồn truy cập (ví dụ từ quảng cáo nào).",
-      "Mục đích: xác nhận đơn, giao hàng, đổi trả và đánh giá hiệu quả quảng cáo.",
-      "Nơi lưu: bảng tính Google của shop. Tên, số điện thoại, địa chỉ được chuyển cho đơn vị vận chuyển để giao hàng.",
+      "Mục đích: xác nhận đơn, giao hàng, đổi trả và đánh giá hiệu quả quảng cáo. Shop chỉ dùng thông tin cho các mục đích này.",
+      "Thời gian lưu: 24 tháng kể từ ngày đặt hàng, hoặc đến khi khách yêu cầu xoá, trừ dữ liệu pháp luật buộc phải lưu.",
+      "Nơi lưu: bảng tính Google của shop, chỉ mở cho người được phân quyền.",
+      "Bên được tiếp cận: chủ hộ và người xử lý đơn của shop. Đơn vị vận chuyển SPX nhận tên, số điện thoại, địa chỉ để giao hàng.",
       "Khi shop bật công cụ đo quảng cáo của Facebook và TikTok, hai bên này nhận thông tin về lượt xem và lượt đặt hàng trên web.",
-      "Khách muốn xem, sửa hoặc xoá thông tin thì nhắn Zalo {phone}." ] },
+      "Khách muốn xem, sửa, xoá hoặc hạn chế xử lý thông tin thì nhắn Zalo {phone}. Shop xác minh số điện thoại đặt hàng rồi thực hiện.",
+      "Khiếu nại về bảo mật được giải quyết theo mục Phản ánh và khiếu nại." ] },
     { id:"khieu-nai", title:"Phản ánh và khiếu nại", sample:true, items:[
-      "Khách gửi phản ánh qua Zalo hoặc điện thoại {phone}." ] }
+      "Kênh tiếp nhận: Zalo và điện thoại {phone}, email {email}.",
+      "Khách gửi nội dung, số điện thoại đặt hàng và hình ảnh nếu có.",
+      "Shop xác nhận đã nhận, kiểm tra đơn, đề xuất cách xử lý và thống nhất với khách, sau đó thực hiện và báo kết quả.",
+      "Shop phản hồi lần đầu trong 24 giờ.",
+      "Thời hạn giải quyết dự kiến: hàng lỗi hoặc giao sai 7 ngày; giao chậm 3 ngày; dữ liệu cá nhân 3 ngày.",
+      "Nếu hai bên không thống nhất, khách có quyền đề nghị cơ quan bảo vệ người tiêu dùng hoặc toà án giải quyết." ] }
   ]
 };
