@@ -1,0 +1,8 @@
+# Chỉ đưa lên mạng các file của trang web: bỏ qua mọi thứ, rồi giữ lại những mục dưới đây
+/*
+!/index.html
+!/chinh-sach.html
+!/css
+!/js
+!/images
+images/DOC-TRUOC.txt

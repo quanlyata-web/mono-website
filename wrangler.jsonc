@@ -1,0 +1,7 @@
+// Cấu hình đưa web lên Cloudflare. "name" phải trùng tên dự án trên Cloudflare.
+{
+  "name": "mono-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" },
+  "workers_dev": true
+}
