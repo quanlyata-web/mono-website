@@ -146,7 +146,7 @@ const CONFIG = {
     { id:"doi-tra", title:"Điều kiện và cách yêu cầu đổi trả", sample:true, items:[
       "Khi đổi theo ý khách, nón chưa qua sử dụng và còn tem.",
       "Cách yêu cầu: nhắn Zalo {phone} kèm ảnh nón và số điện thoại đặt hàng.",
-      "[Cần bổ sung: hoàn tiền bằng cách nào]" ] },
+      "Shop hoàn tiền bằng chuyển khoản vào tài khoản ngân hàng khách cung cấp." ] },
     { id:"dieu-kien", title:"Điều kiện và giới hạn bán hàng", sample:true, items:[
       "Mỗi mẫu và màu đặt tối đa 20 chiếc trong một lần chọn. Mua nhiều hơn, khách nhắn Zalo {phone}.",
       "Đơn chỉ được giao sau khi shop gọi xác nhận." ] },
