@@ -165,3 +165,7 @@ footer li a{display:inline-block;padding:4px 0}
 .tag.het{background:var(--mute)}
 .quick:disabled,.btn:disabled{opacity:.6;cursor:not-allowed}
 .card .pic:has(img),#pm .pic:has(img){aspect-ratio:1}
+.crop{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1;background:#eceae0}
+.card .pic .crop img,#pm .pic .crop img,.line .th .crop img,.cat .crop img{position:absolute;max-width:none;aspect-ratio:auto;object-fit:fill;border-radius:0}
+.cat .crop{border-radius:12px}
+.cat>img{aspect-ratio:1}

@@ -36,7 +36,13 @@ const photoOf = (p, c) => (p.photos && p.photos[c]) || p.photo;
 const inStock = (p, c) => !(p.out || []).includes(c);
 const firstColor = p => p.colors.find(c => inStock(p, c)) || p.colors[0];
 const soldOut = p => p.colors.every(c => !inStock(p, c));
-const capOf = (p, c) => photoOf(p, c) ? `<img src="${esc(photoOf(p, c))}" referrerpolicy="no-referrer" alt="${esc(p.name+" "+CONFIG.colors[c][0])}" loading="lazy">` : cap(CONFIG.colors[c][1], { flat:p.flat, mesh:p.mesh, cord:p.cord, wash:p.type==="Wash", logo:p.logo, label:p.name+" "+CONFIG.colors[c][0] });
+// ảnh chung nhiều màu: phóng vào đúng chiếc nón màu c
+const cropOf = (p, c) => {
+  const [x, y, s] = p.crops[c], pct = n => (n / s * 100).toFixed(2) + "%";
+  return `<span class="crop"><img src="${esc(p.photo)}" referrerpolicy="no-referrer" alt="${esc(p.name+" "+CONFIG.colors[c][0])}" loading="lazy" style="width:${pct(100)};height:${pct(100)};left:${pct(-x)};top:${pct(-y)};clip-path:inset(0 0 0 ${p.trim || 0}%)"></span>`;
+};
+const hasCrop = (p, c) => p.crops && p.crops[c] && !(p.photos && p.photos[c]);
+const capOf = (p, c) => hasCrop(p, c) ? cropOf(p, c) : photoOf(p, c) ? `<img src="${esc(photoOf(p, c))}" referrerpolicy="no-referrer" alt="${esc(p.name+" "+CONFIG.colors[c][0])}" loading="lazy">` : cap(CONFIG.colors[c][1], { flat:p.flat, mesh:p.mesh, cord:p.cord, wash:p.type==="Wash", logo:p.logo, label:p.name+" "+CONFIG.colors[c][0] });
 
 /* liên hệ */
 $("ann").textContent = CONFIG.announce;
