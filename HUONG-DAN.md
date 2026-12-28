@@ -10,8 +10,10 @@ Sửa ngay trên GitHub:
 3. Bấm **Commit changes**.
 
 Thêm ảnh thật:
-1. Mở thư mục `images`, bấm **Add file → Upload files**, kéo ảnh vào. Đặt tên không dấu, ví dụ `basic-den.jpg`.
-2. Trong `js/du-lieu.js`, thêm vào mẫu nón: `photos: { den: "images/basic-den.jpg" }`.
+1. Mở thư mục `images`, bấm **Add file → Upload files**, kéo ảnh vào. Đặt tên không dấu, ví dụ `ms431-den.jpg`.
+2. Trong `js/du-lieu.js`, sửa `photo` của mẫu nón thành `photo:"images/ms431.jpg"` (một ảnh chung), hoặc thêm `photos: { den: "images/ms431-den.jpg" }` (ảnh riêng từng màu).
+
+Báo hết hàng: thêm màu đã hết vào `out`, ví dụ `out:["den"]`.
 
 ## 2. Cho đơn hàng đổ về Google Sheet
 
@@ -30,6 +32,8 @@ Thêm ảnh thật:
 ## 4. Trước khi mở bán
 
 - [ ] Không còn chỗ nào ghi `[MẪU]`, `[CHƯA CÓ]`, `[Cần bổ sung]` hoặc `sample:true` trong `js/du-lieu.js`.
+- [ ] Ảnh nón đã chép vào thư mục `images`, không còn link `ibyteimg.com` (máy chủ của TikTok).
+- [ ] Giá và tình trạng còn hàng đã đối chiếu lại với shop.
 - [ ] Đơn thử đã về Google Sheet.
 - [ ] Website đã được xác nhận thông báo theo Điều 14 Luật Thương mại điện tử 122/2025/QH15 và Điều 23 Nghị định 248/2026/NĐ-CP.
 - [ ] Đổi `chayThu: true` thành `chayThu: false`.

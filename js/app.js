@@ -32,7 +32,11 @@ function cap(hex, o = {}) {
     ${o.logo ? `<text x="110" y="72" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="15" fill="${light?"#111":"#fff"}" transform="rotate(-4 110 72)">mono</text>` : ""}
   </svg>`;
 }
-const capOf = (p, c) => p.photos && p.photos[c] ? `<img src="${esc(p.photos[c])}" alt="${esc(p.name+" "+CONFIG.colors[c][0])}" loading="lazy">` : cap(CONFIG.colors[c][1], { flat:p.flat, mesh:p.mesh, cord:p.cord, wash:p.type==="Wash", logo:p.logo, label:p.name+" "+CONFIG.colors[c][0] });
+const photoOf = (p, c) => (p.photos && p.photos[c]) || p.photo;
+const inStock = (p, c) => !(p.out || []).includes(c);
+const firstColor = p => p.colors.find(c => inStock(p, c)) || p.colors[0];
+const soldOut = p => p.colors.every(c => !inStock(p, c));
+const capOf = (p, c) => photoOf(p, c) ? `<img src="${esc(photoOf(p, c))}" referrerpolicy="no-referrer" alt="${esc(p.name+" "+CONFIG.colors[c][0])}" loading="lazy">` : cap(CONFIG.colors[c][1], { flat:p.flat, mesh:p.mesh, cord:p.cord, wash:p.type==="Wash", logo:p.logo, label:p.name+" "+CONFIG.colors[c][0] });
 
 /* liên hệ */
 $("ann").textContent = CONFIG.announce;
@@ -64,10 +68,10 @@ let filter = "Tất cả", query = "", sort = "";
 const pick = {};
 const norm = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
 function card(p) {
-  const c = pick[p.id] || p.colors[0], off = p.old ? Math.round((1 - p.price/p.old)*100) : 0;
+  const c = pick[p.id] || firstColor(p), gone = !inStock(p, c), off = p.old ? Math.round((1 - p.price/p.old)*100) : 0;
   return `<div class="card" data-id="${p.id}">
-    <button class="open" data-p="${p.id}" aria-label="Xem ${esc(p.name)}"><div class="pic">${capOf(p, c)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}${off ? `<span class="off">-${off}%</span>` : ""}</div></button>
-    <button class="quick" data-q="${p.id}">+ Thêm nhanh</button>
+    <button class="open" data-p="${p.id}" aria-label="Xem ${esc(p.name)}"><div class="pic">${capOf(p, c)}${soldOut(p) ? `<span class="tag het">Hết hàng</span>` : p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}${off ? `<span class="off">-${off}%</span>` : ""}</div></button>
+    <button class="quick" data-q="${p.id}"${gone ? " disabled" : ""}>${gone ? "Hết hàng" : "+ Thêm nhanh"}</button>
     <div class="in"><div class="dots">${p.colors.map(k => `<button data-sw="${p.id}" data-c="${k}" aria-pressed="${k===c}" style="background:${CONFIG.colors[k][1]}" aria-label="Màu ${CONFIG.colors[k][0]}" title="${CONFIG.colors[k][0]}"></button>`).join("")}</div>
       <h3>${esc(p.name)}</h3>
       <div class="price">${vnd(p.price)}${p.old ? `<s>${vnd(p.old)}</s>` : ""}</div>
@@ -80,7 +84,7 @@ function drawGrid() {
   $("grid").innerHTML = list.length ? list.map(card).join("") : `<p style="color:var(--mute)">Không tìm thấy mẫu nào phù hợp.</p>`;
   $("best").innerHTML = CONFIG.products.filter(p => p.best).map(card).join("");
 }
-$("cats").innerHTML = types.slice(1).map(t => { const p = CONFIG.products.find(x => x.type===t); return `<button class="cat" data-cat="${esc(t)}">${capOf(p, p.colors[0])}Nón ${esc(t.toLowerCase())}</button>`; }).join("");
+$("cats").innerHTML = types.slice(1).map(t => { const p = CONFIG.products.find(x => x.type===t); return `<button class="cat" data-cat="${esc(t)}">${capOf(p, firstColor(p))}Nón ${esc(t === t.toUpperCase() ? t : t.toLowerCase())}</button>`; }).join("");
 $("cats").onclick = e => { const b = e.target.closest("[data-cat]"); if (b) { filter = b.dataset.cat; drawGrid(); $("shop").scrollIntoView(); } };
 $("chips").onclick = e => { const b = e.target.closest("button"); if (b) { filter = b.dataset.t; drawGrid(); } };
 $("sort").onchange = e => { sort = e.target.value; drawGrid(); };
@@ -91,7 +95,7 @@ const onCards = e => {
   const sw = e.target.closest("[data-sw]");
   if (sw) { pick[sw.dataset.sw] = sw.dataset.c; const id = sw.dataset.sw, c = sw.dataset.c; drawGrid(); const f = e.currentTarget.querySelector(`[data-sw="${id}"][data-c="${c}"]`); f && f.focus(); return; }
   const q = e.target.closest("[data-q]");
-  if (q) { const p = P[q.dataset.q]; add(p.id, pick[p.id] || p.colors[0], 1); track("AddToCart", { content_name: p.name, value: p.price, currency: "VND" }); toast("Đã thêm " + p.name + " vào giỏ"); return; }
+  if (q) { const p = P[q.dataset.q]; add(p.id, pick[p.id] || firstColor(p), 1); track("AddToCart", { content_name: p.name, value: p.price, currency: "VND" }); toast("Đã thêm " + p.name + " vào giỏ"); return; }
   const o = e.target.closest("[data-p]"); if (o) openP(o.dataset.p, pick[o.dataset.p]);
 };
 $("grid").onclick = onCards; $("best").onclick = onCards;
@@ -99,22 +103,22 @@ $("grid").onclick = onCards; $("best").onclick = onCards;
 /* chi tiết sản phẩm */
 let cur = null, lastFocus = null;
 function openP(id, color, qty = 1) {
-  const p = P[id]; cur = { id, color: color || p.colors[0], qty };
+  const p = P[id]; cur = { id, color: color || firstColor(p), qty };
   lastFocus = document.activeElement;
   drawP(); show("pm");
   track("ViewContent", { content_name: p.name, value: p.price, currency: "VND" });
 }
 function drawP() {
-  const p = P[cur.id];
+  const p = P[cur.id], gone = !inStock(p, cur.color);
   $("pm").innerHTML = `<button class="x" data-a="close" aria-label="Đóng">×</button><div class="pmw">
     <div class="pic">${capOf(p, cur.color)}</div>
     <div class="in"><h2 style="font-size:30px">${esc(p.name)}</h2>
       <div class="price">${vnd(p.price)}${p.old ? `<s>${vnd(p.old)}</s>` : ""}</div>
       <p style="margin:0;color:var(--mute)">${esc(p.desc)}</p>
-      <b>Màu: ${CONFIG.colors[cur.color][0]}</b>
+      <b>Màu: ${CONFIG.colors[cur.color][0]}${gone ? " (hết hàng)" : ""}</b>
       <div class="sw">${p.colors.map(c => `<button data-c="${c}" aria-pressed="${c===cur.color}"><span style="background:${CONFIG.colors[c][1]}"></span>${CONFIG.colors[c][0]}</button>`).join("")}</div>
       <div class="qty"><button data-a="-" aria-label="Bớt">−</button><output>${cur.qty}</output><button data-a="+" aria-label="Thêm">+</button></div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn o" data-a="add">Thêm vào giỏ</button><button class="btn r" data-a="buy">Đặt ngay</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">${gone ? `<button class="btn o" disabled>Hết hàng</button>` : `<button class="btn o" data-a="add">Thêm vào giỏ</button><button class="btn r" data-a="buy">Đặt ngay</button>`}</div>
     </div></div>`;
 }
 $("pm").onclick = e => {
@@ -132,7 +136,7 @@ $("pm").onclick = e => {
 
 /* giỏ hàng */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem("mono-cart") || "[]").filter(l => P[l.id] && CONFIG.colors[l.color]); } catch {}
+try { cart = JSON.parse(localStorage.getItem("mono-cart") || "[]").filter(l => P[l.id] && P[l.id].colors.includes(l.color) && inStock(P[l.id], l.color)); } catch {}
 const save = () => { try { localStorage.setItem("mono-cart", JSON.stringify(cart)); } catch {} drawCart(); };
 function add(id, color, qty) { const l = cart.find(x => x.id===id && x.color===color); l ? l.qty += qty : cart.push({ id, color, qty }); save(); }
 const totals = () => { const q = cart.reduce((s,l) => s+l.qty, 0), sub = cart.reduce((s,l) => s+l.qty*P[l.id].price, 0), ship = !q || q>=CONFIG.freeShipQty ? 0 : CONFIG.shipFee; return { q, sub, ship, total: sub+ship }; };
