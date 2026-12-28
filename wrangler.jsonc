@@ -3,5 +3,8 @@
   "name": "mono-website",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./" },
-  "workers_dev": true
+  "workers_dev": true,
+  // cần có để Cloudflare dựng được bản xem trước cho mỗi pull request
+  "preview_urls": true,
+  "previews": {}
 }
