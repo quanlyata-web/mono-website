@@ -17,12 +17,15 @@ Báo hết hàng: thêm màu đã hết vào `out`, ví dụ `out:["den"]`.
 
 ## 2. Cho đơn hàng đổ về Google Sheet
 
-1. Tạo Google Sheet mới, đặt tên "Mono – Đơn hàng web".
-2. Vào **Tiện ích mở rộng → Apps Script**, xoá mã có sẵn, dán nội dung file `google-sheet-nhan-don.gs`, bấm Lưu.
-3. Bấm **Triển khai → Tùy chọn triển khai mới → Ứng dụng web**. Chọn thực thi với tư cách **Tôi**, người có quyền truy cập **Bất kỳ ai**.
-4. Cấp quyền rồi chép URL ứng dụng web (dạng `https://script.google.com/macros/s/.../exec`).
-5. Dán URL vào `sheetUrl` trong `js/du-lieu.js`.
-6. Đặt một đơn thử và mở Sheet xem có dòng mới không. Web không biết được khi đoạn mã trong Sheet bị lỗi, nên bước này bắt buộc.
+1. Mở Google Sheet nhận đơn. Giữ Sheet ở chế độ riêng tư vì có thông tin khách hàng.
+2. Vào **Tiện ích mở rộng → Apps Script**. Xoá hết mã có sẵn, dán toàn bộ nội dung file `google-sheet-nhan-don.gs`, bấm biểu tượng **Lưu**.
+3. Ở ô chọn hàm phía trên, chọn `thuNhanDon`, bấm **Chạy**, rồi cấp quyền bằng tài khoản Google của shop. Mở lại Sheet, thấy dòng "ĐƠN THỬ" là đúng.
+4. Bấm **Triển khai → Tùy chọn triển khai mới**, chọn loại **Ứng dụng web**. Thực thi với tư cách **Tôi**, người có quyền truy cập **Bất kỳ ai**, rồi bấm **Triển khai**.
+5. Chép URL ứng dụng web, có dạng `https://script.google.com/macros/s/.../exec`. Mở thử URL, thấy "Link nhận đơn đang hoạt động." là đúng.
+6. Dán URL vào `sheetUrl` trong `js/du-lieu.js`.
+7. Đặt một đơn thử trên web và mở Sheet xem có dòng mới không. Web không biết được khi đoạn mã trong Sheet bị lỗi, nên bước này bắt buộc.
+
+Khi sửa đoạn mã về sau: **Triển khai → Quản lý các tùy chọn triển khai → biểu tượng bút → Phiên bản mới → Triển khai**. Làm vậy thì URL giữ nguyên.
 
 ## 3. Đo quảng cáo
 
