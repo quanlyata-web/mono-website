@@ -14,6 +14,7 @@ const ownerRows = [["Tên", CONFIG.owner.name], ["Người đại diện", CONFI
   .map(([k, v]) => `<p>${k}: ${v ? esc(v) : "đang cập nhật"}</p>`).join("");
 $("fOwner").innerHTML = ownerRows;
 $("fPhone").textContent = "Điện thoại/Zalo: " + CONFIG.phone;
+$("fMail").innerHTML = `Email: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
 $("fAddr").textContent = CONFIG.address;
 $("fPolicies").innerHTML = CONFIG.legal.map(p => `<li><a href="chinh-sach.html#${esc(p.id)}">${esc(p.title)}</a></li>`).join("");
 $("fLinks").innerHTML = [
