@@ -1,5 +1,34 @@
-/* Trang chủ: hiển thị sản phẩm, giỏ hàng, đặt hàng. Dữ liệu nằm ở js/du-lieu.js */
+/* Hiển thị sản phẩm, giỏ hàng, đặt hàng cho trang chủ và các trang con. Dữ liệu nằm ở js/du-lieu.js.
+   Trang nào không có một khối (banner, lưới nón...) thì khối đó được bỏ qua. */
 {
+document.body.insertAdjacentHTML("beforeend", `<div class="float" id="float"></div>
+
+<div class="ov" id="ov"></div>
+<div class="modal" id="pm" role="dialog" aria-modal="true" aria-label="Chi tiết sản phẩm"></div>
+<aside class="modal" id="cart" role="dialog" aria-modal="true" aria-label="Giỏ hàng">
+  <div class="top"><h3 id="cartTitle">Giỏ hàng</h3><button class="x" id="closeCart" aria-label="Đóng">×</button></div>
+  <div class="body">
+    <div id="lines"></div>
+    <div id="checkout">
+      <div id="sums" style="margin-top:12px"></div>
+      <form id="f" novalidate>
+        <label for="ten">Họ tên</label><input id="ten" name="ten" autocomplete="name" required>
+        <label for="sdt">Số điện thoại</label><input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required>
+        <label for="diachi">Địa chỉ nhận hàng</label><textarea id="diachi" name="diachi" autocomplete="street-address" required></textarea>
+        <label for="ghichu">Ghi chú (không bắt buộc)</label><input id="ghichu" name="ghichu">
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn r" id="send" style="width:100%;margin-top:8px">Đặt hàng – thanh toán khi nhận</button>
+        <p class="note">MONOVNA sẽ gọi xác nhận đơn trước khi giao. Thông tin anh/chị nhập được dùng theo <a href="/chinh-sach#bao-mat" target="_blank">chính sách bảo mật</a>.</p>
+      </form>
+    </div>
+    <div class="ok" id="ok" hidden></div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>`);
+const put = (id, html) => { if ($(id)) $(id).innerHTML = html; };
+const on = (id, ev, fn) => { if ($(id)) $(id).addEventListener(ev, fn); };
+const NHOM = document.body.dataset.nhom || ""; // trang của một nhóm nón, ví dụ "Jean"
+const TRANG_CHU = !!$("slider");
 const vnd = n => n.toLocaleString("vi-VN") + "đ";
 const P = Object.fromEntries(CONFIG.products.map(p => [p.id, p]));
 let uid = 0;
@@ -46,6 +75,7 @@ const capOf = (p, c) => hasCrop(p, c) ? cropOf(p, c) : photoOf(p, c) ? `<img src
 
 /* liên hệ */
 $("ann").textContent = CONFIG.announce;
+if (TRANG_CHU) {
 const slideTile = ({ id, color, crop: [x, y, w] }) => {
   const p = P[id], pct = n => (n / w * 100).toFixed(2) + "%", h = w * 1.25;
   return `<button class="tile" data-p="${id}" data-c="${color}" aria-label="Xem ${esc(p.name)}, màu ${esc(CONFIG.colors[color][0])}, ${vnd(p.price)}">
@@ -66,17 +96,19 @@ $("slider").addEventListener("keydown", e => { if (e.key==="ArrowRight") go(si+1
 const dotsSync = () => { si = Math.round($("slider").scrollLeft / Math.max(1,$("slider").clientWidth)); $("sctl").querySelectorAll(".dot").forEach((d,i) => d.setAttribute("aria-current", i===si)); };
 $("slider").addEventListener("scroll", () => requestAnimationFrame(dotsSync)); dotsSync();
 if (!matchMedia("(prefers-reduced-motion:reduce)").matches) setInterval(() => { if (!document.hidden && !$("slider").matches(":hover,:focus-within")) go(si+1); }, 5000);
+}
 const icons = ['<path d="M4 12h20v14H4zM24 17h7l5 5v4H24z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="11" cy="28" r="3"/><circle cx="30" cy="28" r="3"/>','<path d="M8 20l8 8 16-16" fill="none" stroke="currentColor" stroke-width="3"/>','<path d="M30 14a12 12 0 1 0 2 10M30 6v8h-8" fill="none" stroke="currentColor" stroke-width="2.5"/>','<path d="M6 8h28v18H16l-8 6v-6H6z" fill="none" stroke="currentColor" stroke-width="2.5"/>'];
-$("pol").innerHTML = CONFIG.policies.map(([a,b],i) => `<div><svg viewBox="0 0 40 36" style="color:var(--acc)" fill="currentColor" aria-hidden="true">${icons[i%4]}</svg><div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join("");
+put("pol", CONFIG.policies.map(([a,b],i) => `<div><svg viewBox="0 0 40 36" style="color:var(--acc)" fill="currentColor" aria-hidden="true">${icons[i%4]}</svg><div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join(""));
 $("float").innerHTML = `<a href="${esc(zaloUrl)}" target="_blank" rel="noopener" style="background:#0068ff" aria-label="Chat Zalo">Zalo</a>` +
   (CONFIG.messenger ? `<a href="https://m.me/${esc(CONFIG.messenger)}" target="_blank" rel="noopener" style="background:#7a3cff" aria-label="Chat Messenger">Chat</a>` : "");
-$("steps").innerHTML = CONFIG.steps.map(([a,b]) => `<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join("");
-$("sizes").innerHTML = CONFIG.sizes.map(([a,b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");
-$("faqs").innerHTML = CONFIG.faqs.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+put("steps", CONFIG.steps.map(([a,b]) => `<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join(""));
+put("sizes", CONFIG.sizes.map(([a,b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join(""));
+put("faqs", CONFIG.faqs.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join(""));
 
 /* danh sách sản phẩm */
 const types = ["Tất cả", ...new Set(CONFIG.products.map(p => p.type))];
-let filter = "Tất cả", query = "", sort = "";
+const hoi = new URLSearchParams(location.search);
+let filter = NHOM || (!TRANG_CHU && types.includes(hoi.get("loai")) ? hoi.get("loai") : "Tất cả"), query = TRANG_CHU || NHOM ? "" : (hoi.get("tim") || "").trim(), sort = "";
 const pick = {};
 const norm = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
 function card(p) {
@@ -90,18 +122,22 @@ function card(p) {
     </div></div>`;
 }
 function drawGrid() {
-  $("chips").innerHTML = types.map(t => `<button data-t="${esc(t)}" aria-pressed="${t===filter}">${esc(t)}</button>`).join("");
+  // trang chủ lọc tại chỗ, các trang còn lại dẫn sang trang của từng nhóm
+  put("chips", types.map(t => TRANG_CHU ? `<button data-t="${esc(t)}" aria-pressed="${t===filter}">${esc(t)}</button>`
+    : `<a href="${t==="Tất cả" ? "/san-pham" : urlNhom(t)}"${t===filter ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join(""));
   let list = CONFIG.products.filter(p => (filter==="Tất cả" || p.type===filter) && (!query || norm(p.name+" "+p.type+" "+p.desc).includes(norm(query))));
   if (sort) list = [...list].sort((a,b) => sort==="asc" ? a.price-b.price : b.price-a.price);
-  $("grid").innerHTML = list.length ? list.map(card).join("") : `<p style="color:var(--mute)">Không tìm thấy mẫu nào phù hợp.</p>`;
-  $("best").innerHTML = CONFIG.products.filter(p => p.best).map(card).join("");
+  put("grid", list.length ? list.map(card).join("") : `<p style="color:var(--mute)">Không tìm thấy mẫu nào phù hợp.</p>`);
+  put("best", CONFIG.products.filter(p => p.best).map(card).join(""));
 }
-$("cats").innerHTML = types.slice(1).map(t => { const p = CONFIG.products.find(x => x.type===t); return `<button class="cat" data-cat="${esc(t)}">${capOf(p, firstColor(p))}Nón ${esc(t === t.toUpperCase() ? t : t.toLowerCase())}</button>`; }).join("");
-$("cats").onclick = e => { const b = e.target.closest("[data-cat]"); if (b) { filter = b.dataset.cat; drawGrid(); $("shop").scrollIntoView(); } };
-$("chips").onclick = e => { const b = e.target.closest("button"); if (b) { filter = b.dataset.t; drawGrid(); } };
-$("sort").onchange = e => { sort = e.target.value; drawGrid(); };
-$("q").addEventListener("input", e => { query = e.target.value.trim(); filter = "Tất cả"; drawGrid(); });
-$("q").addEventListener("keydown", e => { if (e.key==="Enter") $("shop").scrollIntoView(); });
+put("cats", types.slice(1).map(t => { const p = CONFIG.products.find(x => x.type===t); return `<a class="cat" href="${urlNhom(t)}">${capOf(p, firstColor(p))}Nón ${esc(t === t.toUpperCase() ? t : t.toLowerCase())}</a>`; }).join(""));
+on("chips", "click", e => { const b = e.target.closest("button"); if (b) { filter = b.dataset.t; drawGrid(); } });
+on("sort", "change", e => { sort = e.target.value; drawGrid(); });
+// trang có đủ sản phẩm thì tìm ngay khi gõ, trang khác bấm Enter để sang trang tất cả sản phẩm
+const timTaiCho = $("grid") && !NHOM;
+$("q").value = query;
+$("q").addEventListener("input", e => { if (!timTaiCho) return; query = e.target.value.trim(); filter = "Tất cả"; drawGrid(); });
+$("q").addEventListener("keydown", e => { if (e.key!=="Enter") return; if (timTaiCho) $("shop").scrollIntoView(); else if (e.target.value.trim()) location.href = "/san-pham?tim=" + encodeURIComponent(e.target.value.trim()); });
 $("openSearch").onclick = () => { const on = $("srch").classList.toggle("on"); $("openSearch").setAttribute("aria-expanded", on); if (on) $("q").focus(); };
 const onCards = e => {
   const sw = e.target.closest("[data-sw]");
@@ -110,7 +146,7 @@ const onCards = e => {
   if (q) { const p = P[q.dataset.q]; add(p.id, pick[p.id] || firstColor(p), 1); track("AddToCart", { content_name: p.name, value: p.price, currency: "VND" }); toast("Đã thêm " + p.name + " vào giỏ"); return; }
   const o = e.target.closest("[data-p]"); if (o) openP(o.dataset.p, pick[o.dataset.p]);
 };
-$("grid").onclick = onCards; $("best").onclick = onCards;
+on("grid", "click", onCards); on("best", "click", onCards);
 
 /* chi tiết sản phẩm */
 let cur = null, lastFocus = null;
@@ -159,7 +195,7 @@ function drawCart() {
     <div><b>${esc(p.name)}</b><small>${CONFIG.colors[l.color][0]} · ${vnd(p.price)}</small>
     <div class="qty" style="margin-top:6px"><button data-i="${i}" data-a="-" aria-label="Bớt">−</button><output>${l.qty}</output><button data-i="${i}" data-a="+" aria-label="Thêm">+</button></div></div>
     <button class="rm" data-i="${i}" data-a="rm">Xoá</button></div>`; }).join("")
-    : `<p style="padding:24px 0;color:var(--mute)">Giỏ hàng đang trống.</p><a class="btn" href="#shop" data-a="shop">Chọn nón</a>`;
+    : `<p style="padding:24px 0;color:var(--mute)">Giỏ hàng đang trống.</p><a class="btn" href="${$("shop") ? "#shop" : "/san-pham"}" data-a="shop">Chọn nón</a>`;
   $("checkout").hidden = !cart.length;
   $("sums").innerHTML = `<div class="sum"><span>Tạm tính (${t.q} nón)</span><span>${vnd(t.sub)}</span></div>
     <div class="sum"><span>Phí giao hàng</span><span>${t.ship ? vnd(t.ship) : "Miễn phí"}</span></div>
@@ -231,5 +267,11 @@ $("ov").onclick = hideAll;
 addEventListener("keydown", e => { if (e.key === "Escape" && $("ov").classList.contains("on")) hideAll(); });
 let tt; function toast(m) { $("toast").textContent = m; $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("on"), 1800); }
 
+put("lienHe", `<p>Điện thoại/Zalo: <a href="tel:${esc(CONFIG.zalo)}">${esc(CONFIG.phone)}</a></p><p>Email: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></p>
+  <h2>Chủ sở hữu website</h2>${ownerRows}<p><a class="btn" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo cho shop</a></p>`);
+
 drawGrid(); drawCart();
+/* nội dung được tạo sau khi trang mở nên phải tự cuộn tới mục trên địa chỉ */
+const muc = location.hash && $(location.hash.slice(1));
+if (muc) muc.scrollIntoView();
 }

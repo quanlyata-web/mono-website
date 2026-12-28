@@ -20,13 +20,16 @@
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"MONOVNA","alternateName":"monovna.vn","url":"https://monovna.vn/","inLanguage":"vi"}
+</script>
 </head>
 <body>
 <div class="thu" id="thu" hidden>BẢN CHẠY THỬ: giá và chính sách đang chờ duyệt, shop chưa nhận đơn qua trang này.</div>
 <div class="ann" id="ann"></div>
 <header><div class="w">
   <a class="logo" href="#top" aria-label="MONOVNA, về trang chủ"><img src="images/logo-m.png" width="48" height="44" alt=""><img class="chu" src="images/logo-chu.png" width="136" height="18" alt=""></a>
-  <nav><a href="#shop">Sản phẩm</a><a href="#why">Mua hàng</a><a href="#fit">Chọn size</a><a href="#faq">Hỏi đáp</a></nav>
+  <nav aria-label="Menu chính"><a href="/san-pham">Tất cả nón</a><a href="/non-jean">Nón jean</a><a href="/non-kaki">Nón kaki</a><a href="/non-snapback">Nón snapback</a><a href="/non-phoi-luoi">Nón phối lưới</a><a href="/non-du">Nón dù</a><a href="/chon-size">Chọn size</a><a href="/hoi-dap">Hỏi đáp</a></nav>
   <button class="ib" id="openSearch" aria-label="Tìm kiếm" aria-expanded="false">Tìm</button>
   <button class="cartbtn" style="margin-inline-start:0" id="openCart" aria-label="Mở giỏ hàng">Giỏ hàng <i id="cnt">0</i></button>
 </div><div class="srch" id="srch"><div class="w" style="height:auto"><input id="q" type="search" placeholder="Tìm nón: jean, dù, snapback, MS431…" aria-label="Tìm sản phẩm"></div></div></header>
@@ -43,7 +46,7 @@
 </div></section>
 
 <section style="padding-top:0"><div class="w">
-  <div class="head"><h2>Bán chạy nhất</h2><a href="#shop" style="font-weight:700">Xem tất cả</a></div>
+  <div class="head"><h2>Bán chạy nhất</h2><a href="/san-pham" style="font-weight:700">Xem tất cả</a></div>
   <div class="row" id="best"></div>
 </div></section>
 
@@ -72,39 +75,10 @@
 </div></section>
 </main>
 
-<footer><div class="w">
-  <div><img class="logo-chan" src="images/logo-monovna.png" width="113" height="120" alt="MONOVNA Fashion"><p>Nón kết lưỡi trai tối giản.</p></div>
-  <div><b>Liên hệ</b><p id="fPhone"></p><p id="fMail"></p><p id="fAddr"></p></div>
-  <div><b>Chủ sở hữu website</b><div id="fOwner"></div></div>
-  <div><b>Chính sách</b><ul id="fPolicies"></ul></div>
-  <div><b>Kết nối với MONOVNA</b><p id="fLinks"></p></div>
-</div></footer>
+<footer id="chan"></footer>
 
-<div class="float" id="float"></div>
-
-<div class="ov" id="ov"></div>
-<div class="modal" id="pm" role="dialog" aria-modal="true" aria-label="Chi tiết sản phẩm"></div>
-<aside class="modal" id="cart" role="dialog" aria-modal="true" aria-label="Giỏ hàng">
-  <div class="top"><h3 id="cartTitle">Giỏ hàng</h3><button class="x" id="closeCart" aria-label="Đóng">×</button></div>
-  <div class="body">
-    <div id="lines"></div>
-    <div id="checkout">
-      <div id="sums" style="margin-top:12px"></div>
-      <form id="f" novalidate>
-        <label for="ten">Họ tên</label><input id="ten" name="ten" autocomplete="name" required>
-        <label for="sdt">Số điện thoại</label><input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required>
-        <label for="diachi">Địa chỉ nhận hàng</label><textarea id="diachi" name="diachi" autocomplete="street-address" required></textarea>
-        <label for="ghichu">Ghi chú (không bắt buộc)</label><input id="ghichu" name="ghichu">
-        <div class="err" id="err" role="alert"></div>
-        <button class="btn r" id="send" style="width:100%;margin-top:8px">Đặt hàng – thanh toán khi nhận</button>
-        <p class="note">MONOVNA sẽ gọi xác nhận đơn trước khi giao. Thông tin anh/chị nhập được dùng theo <a href="chinh-sach.html#bao-mat" target="_blank">chính sách bảo mật</a>.</p>
-      </form>
-    </div>
-    <div class="ok" id="ok" hidden></div>
-  </div>
-</aside>
-<div class="toast" id="toast"></div>
 <script src="js/du-lieu.js"></script>
+<script src="js/khung.js"></script>
 <script src="js/chung.js"></script>
 <script src="js/app.js"></script>
 </body>
