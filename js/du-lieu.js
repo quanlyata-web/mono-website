@@ -117,7 +117,7 @@ const CONFIG = {
   // ---------- SIZE, CÁCH MUA, HỎI ĐÁP [MẪU] ----------
   sizes: [["Free size, chỉnh được phía sau","54 – 62 cm"]],
   steps: [["Chọn mẫu và màu","Bấm vào nón, chọn màu và số lượng."],["Để lại thông tin","Tên, số điện thoại, địa chỉ – không cần tạo tài khoản."],["MONOVNA gọi xác nhận","Shop gọi lại xác nhận đơn và thời gian giao."],["Nhận hàng, kiểm tra","Xem nón ưng rồi mới trả tiền cho shipper."]],
-  faqs: [["Phí giao hàng bao nhiêu?","Đơn 1 nón phí giao hàng 20.000đ. Đơn từ 2 nón trở lên được miễn phí giao hàng."],["Bao lâu thì nhận được hàng?","Nội thành TP.HCM 1–3 ngày, tỉnh khác 2–6 ngày kể từ khi shop xác nhận đơn."],["Có được xem hàng trước khi trả tiền không?","Có. Anh/chị được mở hộp kiểm tra nón rồi mới thanh toán cho shipper."],["Nón có bị chật với người đầu to không?","Khoá chỉnh phía sau nới được tới khoảng 62 cm. Nếu đầu lớn hơn, nhắn Zalo để shop tư vấn mẫu phù hợp."],["Đổi mẫu, đổi màu thế nào?","Trong 7 ngày, nón chưa qua sử dụng, còn tem – nhắn Zalo cho shop để được hướng dẫn đổi. Đổi do lỗi thì shop chịu phí giao hàng, đổi theo ý khách thì khách chịu phí giao hàng."],["Nón lỗi mà shop hết hàng để đổi thì sao?","Shop hoàn tiền cho anh/chị."]],
+  faqs: [["Phí giao hàng bao nhiêu?","Đơn 1 nón phí giao hàng 20.000đ. Đơn từ 2 nón trở lên được miễn phí giao hàng."],["Bao lâu thì nhận được hàng?","Nội thành TP.HCM 1–3 ngày, tỉnh khác 2–6 ngày kể từ khi shop xác nhận đơn."],["Có được xem hàng trước khi trả tiền không?","Có. Anh/chị được mở hộp kiểm tra nón rồi mới thanh toán cho shipper."],["Nón có bị chật với người đầu to không?","Khoá chỉnh phía sau nới được tới khoảng 62 cm. Nếu đầu lớn hơn, nhắn Zalo để shop tư vấn mẫu phù hợp."],["Đổi mẫu, đổi màu thế nào?","Trong 7 ngày, nón chưa qua sử dụng, còn tem – nhắn Zalo cho shop để được hướng dẫn đổi. Đổi do lỗi thì shop chịu phí giao hàng, đổi theo ý khách thì khách chịu phí giao hàng."],["Nón lỗi hoặc giao sai mà shop hết hàng để đổi thì sao?","Shop hoàn tiền cho anh/chị trong 3 ngày kể từ khi nhận lại nón."]],
 
   // ---------- TRANG CHÍNH SÁCH ----------
   // sample:true = hiện nhãn "Nội dung mẫu" trên web. Xoá sample khi đã thay bằng chính sách thật.
@@ -135,16 +135,18 @@ const CONFIG = {
     { id:"giao-hang", title:"Giao hàng", items:[
       "Giao toàn quốc qua đơn vị vận chuyển.",
       "Thời gian dự kiến: nội thành TP.HCM 1–3 ngày, tỉnh khác 2–6 ngày kể từ khi shop xác nhận đơn." ] },
-    { id:"phi-doi-hang", title:"Phí giao hàng khi đổi hàng", items:[
+    { id:"doi-hang", title:"Đổi hàng", items:[
+      "Khách được đổi hàng trong 7 ngày kể từ ngày nhận.",
       "Đổi do lỗi (nón bị lỗi, giao sai mẫu hoặc sai màu): shop chịu phí giao hàng.",
       "Đổi do khách muốn đổi mẫu hoặc đổi màu: khách chịu phí giao hàng." ] },
     { id:"hoan-tien", title:"Hoàn tiền", items:[
-      "Nón bị lỗi mà shop không còn hàng để đổi thì shop hoàn tiền cho khách." ] },
-    { id:"doi-tra", title:"Điều kiện đổi trả", sample:true, items:[
-      "Đổi mẫu hoặc đổi màu trong 7 ngày kể từ ngày nhận, nón chưa qua sử dụng và còn tem.",
-      "Shop nhận lại nón giao sai mẫu, sai màu, bị lỗi hoặc không đúng nội dung đã đăng trên web.",
+      "Nón bị lỗi, giao sai mẫu hoặc sai màu mà shop không còn hàng để đổi thì shop hoàn tiền cho khách.",
+      "Shop hoàn tiền trong 3 ngày kể từ khi nhận lại nón.",
+      "Quy định này không làm giảm các quyền khác của khách theo pháp luật bảo vệ người tiêu dùng." ] },
+    { id:"doi-tra", title:"Điều kiện và cách yêu cầu đổi trả", sample:true, items:[
+      "Khi đổi theo ý khách, nón chưa qua sử dụng và còn tem.",
       "Cách yêu cầu: nhắn Zalo {phone} kèm ảnh nón và số điện thoại đặt hàng.",
-      "[Cần bổ sung: hoàn tiền bằng cách nào, trong bao lâu]" ] },
+      "[Cần bổ sung: hoàn tiền bằng cách nào]" ] },
     { id:"dieu-kien", title:"Điều kiện và giới hạn bán hàng", sample:true, items:[
       "Mỗi mẫu và màu đặt tối đa 20 chiếc trong một lần chọn. Mua nhiều hơn, khách nhắn Zalo {phone}.",
       "Đơn chỉ được giao sau khi shop gọi xác nhận." ] },
