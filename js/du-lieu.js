@@ -38,9 +38,9 @@ const CONFIG = {
   // ---------- CHỮ QUẢNG CÁO TRÊN TRANG [MẪU] ----------
   announce: "Miễn phí giao hàng khi mua từ 2 nón · Kiểm tra hàng rồi mới trả tiền",
   slides: [
-    { title:"Nón kết đội hằng ngày.", text:"Free size 54 – 62 cm, nhiều mẫu, nhiều màu cho cả nam và nữ.", bg:"#111111", cap:"#e5322d", btn:"Mua ngay" },
-    { title:"Nón jean", text:"Chất jean bụi bặm, dễ phối đồ hằng ngày.", bg:"#1f2c4c", cap:"#d9c7a7", btn:"Xem bộ sưu tập", type:"Jean" },
-    { title:"Mua 2 nón, miễn phí giao hàng", text:"Chọn 2 mẫu bất kỳ, Mono giao tận nơi không tính phí ship.", bg:"#e5322d", cap:"#151515", btn:"Chọn 2 nón" }
+    { title:"Nón kết đội hằng ngày.", text:"Free size 54 – 62 cm, nhiều mẫu, nhiều màu cho cả nam và nữ.", bg:"#f3efe8", cap:"#e5322d", btn:"Mua ngay" },
+    { title:"Nón jean", text:"Chất jean bụi bặm, dễ phối đồ hằng ngày.", bg:"#e3edf6", cap:"#23426b", btn:"Xem bộ sưu tập", type:"Jean" },
+    { title:"Mua 2 nón, miễn phí giao hàng", text:"Chọn 2 mẫu bất kỳ, Mono giao tận nơi không tính phí ship.", bg:"#fdeae7", cap:"#151515", btn:"Chọn 2 nón" }
   ],
   policies: [["Miễn phí giao hàng","Cho đơn từ 2 nón"],["Kiểm tra trước khi nhận","Ưng mới trả tiền"],["Đổi mẫu trong 7 ngày","Nón chưa qua sử dụng"],["Tư vấn qua Zalo","Chọn mẫu, chọn size"]],
 

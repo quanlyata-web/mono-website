@@ -42,7 +42,7 @@ const capOf = (p, c) => photoOf(p, c) ? `<img src="${esc(photoOf(p, c))}" referr
 $("ann").textContent = CONFIG.announce;
 $("slider").innerHTML = CONFIG.slides.map((x,i) => `<div class="slide" style="background:${x.bg}" aria-label="Banner ${i+1}"><div class="w">
   <div>${i ? `<h2>${esc(x.title)}</h2>` : `<h1>${esc(x.title)}</h1>`}<p>${esc(x.text)}</p>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" style="background:#fff;color:#111;border-color:#fff" href="#shop" data-type="${esc(x.type||"")}">${esc(x.btn)}</a>${i ? "" : `<a class="btn o" style="color:#fff;border-color:#fff" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>`}</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#shop" data-type="${esc(x.type||"")}">${esc(x.btn)}</a>${i ? "" : `<a class="btn o" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>`}</div></div>
   <div class="art">${cap(x.cap, { logo:true, label:"Mono" })}</div></div></div>`).join("");
 $("slider").addEventListener("click", e => { const a = e.target.closest("[data-type]"); if (a && a.dataset.type) { filter = a.dataset.type; drawGrid(); } });
 const slides = [...$("slider").children];
