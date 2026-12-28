@@ -55,3 +55,14 @@ Nối tên miền monovna.vn (đã mua ở iNET):
 - [ ] Đơn thử đã về Google Sheet, giờ ghi đúng, và đã xoá các dòng đơn thử.
 - [ ] Website đã được xác nhận thông báo theo Điều 14 Luật Thương mại điện tử 122/2025/QH15 và Điều 23 Nghị định 248/2026/NĐ-CP.
 - [ ] Đổi `chayThu: true` thành `chayThu: false`.
+
+## 6. Các trang con và Google
+
+Mỗi nhóm nón có một trang riêng (ví dụ `/non-jean`), tự lấy sản phẩm từ `js/du-lieu.js` theo `type`. Thêm hoặc bớt sản phẩm thì trang tự cập nhật, không cần sửa trang.
+
+Thêm trang cho một nhóm mới:
+1. Chép `non-jean.html` thành file mới, ví dụ `non-tron.html`. Sửa tiêu đề, mô tả, địa chỉ `/non-jean`, đoạn giới thiệu và `data-nhom` (phải trùng `type` của sản phẩm).
+2. Thêm một dòng vào `TRANG_NHOM` trong `js/khung.js`, một dòng vào `sitemap.xml` và một dòng vào `.assetsignore`.
+3. Muốn hiện trên menu đầu trang thì thêm link vào thẻ `<nav>` của các file `.html`.
+
+Khi `chayThu: true`, mọi trang đều chặn Google. `robots.txt` vẫn cho Google đọc trang, vì Google phải đọc được trang mới thấy dấu chặn.

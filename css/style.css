@@ -27,14 +27,15 @@ nav a{text-decoration:none;font-weight:500}
 nav a:hover{color:var(--acc-dark)}
 .cartbtn{position:relative;min-height:44px;min-width:44px;border:0;background:none;display:flex;align-items:center;gap:6px;font-weight:700}
 .cartbtn i{font-style:normal;background:var(--acc);color:var(--on-acc);border-radius:999px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
-@media(max-width:700px){nav{display:none}#openSearch{margin-inline-start:auto}}
+nav a[aria-current]{color:var(--acc-dark);font-weight:700}
+@media(max-width:1180px){header>.w:first-child{flex-wrap:wrap;height:auto;gap:0 20px;padding-block:10px 0}nav{order:9;flex:0 0 100%;margin:0;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:10px 0;white-space:nowrap}#openSearch{margin-inline-start:auto}html{scroll-padding-top:116px}}
 /* hero */
 /* shop */
 section{padding-block:56px}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button,.chips a{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.chips button[aria-pressed=true],.chips a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:start;padding:0}
 .card .pic{background:var(--alt);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
@@ -189,6 +190,17 @@ footer li a{display:inline-block;padding:4px 0}
 .head h2::after,.why h2::after,.fit h2::after,#faq h2::after{content:"";display:block;width:56px;height:5px;border-radius:5px;background:var(--acc);margin-top:12px}
 .price:has(s){color:var(--acc-dark)}
 .cat:hover,.card:hover{outline:2px solid var(--acc);border-color:var(--acc)}
-.chips button:hover{border-color:var(--acc)}
+.chips button:hover,.chips a:hover{border-color:var(--acc)}
 footer{border-top:5px solid var(--acc)}
 footer b{color:var(--acc)}
+/* trang nhóm nón và trang trợ giúp */
+.chips a{display:inline-flex;align-items:center;text-decoration:none}
+a.cat{text-decoration:none}
+.trang{padding-top:24px}
+.trang h1{font-size:clamp(30px,5vw,44px)}
+.duong{font-size:14px;color:var(--mute);margin-bottom:18px}
+.gt{max-width:44em;margin:14px 0 26px;color:#3c3c3c}
+.trang ol{margin:0;padding-inline-start:22px}
+.trang li{margin:8px 0}
+.trang h2{font-size:24px;margin-top:32px}
+.trang .chips{max-width:100%}
