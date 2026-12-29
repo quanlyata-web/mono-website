@@ -130,7 +130,7 @@ const CONFIG = {
       "Giá niêm yết là giá của một chiếc nón, tính bằng đồng Việt Nam, đã bao gồm thuế.",
       "Giá chưa gồm phí giao hàng. Đơn 1 nón: {shipFee}. Đơn từ {freeShipQty} nón trở lên: miễn phí.",
       "Phí giao hàng và tổng tiền hiện trong giỏ hàng trước khi khách bấm đặt." ] },
-    { id:"thanh-toan", title:"Thanh toán", sample:true, items:[
+    { id:"thanh-toan", title:"Thanh toán", items:[
       "Thanh toán bằng tiền mặt khi nhận hàng (COD).",
       "Khách được mở hộp kiểm tra nón trước khi trả tiền.",
       "Khi hoàn tiền, shop chuyển khoản vào tài khoản ngân hàng khách cung cấp.",
@@ -141,7 +141,7 @@ const CONFIG = {
     { id:"giao-hang", title:"Giao hàng", items:[
       "Giao toàn quốc qua đơn vị vận chuyển SPX.",
       "Thời gian dự kiến: nội thành TP.HCM 1–3 ngày, tỉnh khác 2–6 ngày kể từ khi shop xác nhận đơn." ] },
-    { id:"tinh-trang-don", title:"Theo dõi đơn hàng", sample:true, items:[
+    { id:"tinh-trang-don", title:"Theo dõi đơn hàng", items:[
       "SPX cung cấp thông tin tình trạng đơn hàng. Khách hỏi tình trạng đơn qua Zalo {phone}." ] },
     { id:"doi-hang", title:"Đổi hàng", items:[
       "Khách được đổi hàng trong 7 ngày kể từ ngày nhận.",
@@ -151,22 +151,22 @@ const CONFIG = {
       "Nón bị lỗi, giao sai mẫu hoặc sai màu mà shop không còn hàng để đổi thì shop hoàn tiền cho khách.",
       "Shop hoàn tiền trong 3 ngày kể từ khi nhận lại nón và chịu phí gửi trả nón.",
       "Quy định này không làm giảm các quyền khác của khách theo pháp luật bảo vệ người tiêu dùng." ] },
-    { id:"doi-tra", title:"Cách yêu cầu đổi trả", sample:true, items:[
+    { id:"doi-tra", title:"Cách yêu cầu đổi trả", items:[
       "Cách yêu cầu: nhắn Zalo {phone} kèm ảnh nón và số điện thoại đặt hàng.",
       "Shop xác nhận, nhận lại nón rồi giao nón đổi." ] },
-    { id:"dieu-kien", title:"Điều kiện và giới hạn bán hàng", sample:true, items:[
+    { id:"dieu-kien", title:"Điều kiện và giới hạn bán hàng", items:[
       "Phạm vi giao hàng: toàn quốc. Đối tượng khách hàng: không giới hạn.",
       "Mỗi mẫu và màu đặt tối đa 20 chiếc trong một lần chọn. Mua nhiều hơn, khách nhắn Zalo {phone}.",
       "Khách đặt hàng trên website được cả ngày. Shop gọi xác nhận trước khi giao.",
       "Shop có thể tạm ngừng nhận đơn khi hết hàng, bảo trì hoặc gặp sự kiện bất khả kháng, và báo cho khách đã đặt." ] },
-    { id:"quyen-nghia-vu", title:"Quyền và nghĩa vụ của hai bên", sample:true, items:[
+    { id:"quyen-nghia-vu", title:"Quyền và nghĩa vụ của hai bên", items:[
       "Shop cung cấp đúng mẫu, màu, giá đã đăng, chịu trách nhiệm về hàng đã bán, bảo vệ thông tin khách và giải quyết khiếu nại.",
       "Khách cung cấp đúng tên, số điện thoại, địa chỉ để nhận hàng và thanh toán đủ khi nhận.",
       "Khách được huỷ đơn khi shop gọi xác nhận hoặc trước khi hàng được gửi đi." ] },
-    { id:"thu-tu", title:"Thứ tự hiển thị sản phẩm", sample:true, items:[
+    { id:"thu-tu", title:"Thứ tự hiển thị sản phẩm", items:[
       "Mặc định, nón hiện theo thứ tự shop sắp xếp. Khách có thể tự xếp lại theo giá.",
       "Mục \"Bán chạy nhất\" do shop chọn." ] },
-    { id:"bao-mat", title:"Bảo mật thông tin khách hàng", sample:true, items:[
+    { id:"bao-mat", title:"Bảo mật thông tin khách hàng", items:[
       "Thông tin thu thập khi đặt hàng: họ tên, số điện thoại, địa chỉ, ghi chú, sản phẩm đã đặt và nguồn truy cập (ví dụ từ quảng cáo nào).",
       "Mục đích: xác nhận đơn, giao hàng, đổi trả và đánh giá hiệu quả quảng cáo. Shop chỉ dùng thông tin cho các mục đích này.",
       "Thời gian lưu: 24 tháng kể từ ngày đặt hàng, hoặc đến khi khách yêu cầu xoá, trừ dữ liệu pháp luật buộc phải lưu.",
@@ -175,7 +175,7 @@ const CONFIG = {
       "Khi shop bật công cụ đo quảng cáo của Facebook và TikTok, hai bên này nhận thông tin về lượt xem và lượt đặt hàng trên web.",
       "Khách muốn xem, sửa, xoá hoặc hạn chế xử lý thông tin thì nhắn Zalo {phone}. Shop xác minh số điện thoại đặt hàng rồi thực hiện trong 3 ngày.",
       "Khiếu nại về bảo mật được giải quyết theo mục Phản ánh và khiếu nại." ] },
-    { id:"khieu-nai", title:"Phản ánh và khiếu nại", sample:true, items:[
+    { id:"khieu-nai", title:"Phản ánh và khiếu nại", items:[
       "Kênh tiếp nhận: Zalo và điện thoại {phone}, email {email}.",
       "Khách gửi nội dung, số điện thoại đặt hàng và hình ảnh nếu có.",
       "Shop xác nhận đã nhận, kiểm tra đơn, đề xuất cách xử lý và thống nhất với khách, sau đó thực hiện và báo kết quả.",
