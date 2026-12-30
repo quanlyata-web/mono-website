@@ -275,6 +275,7 @@ $("ov").onclick = hideAll;
 addEventListener("keydown", e => { if (e.key === "Escape" && $("ov").classList.contains("on")) hideAll(); });
 let tt; function toast(m) { $("toast").textContent = m; $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("on"), 1800); }
 
+put("datZalo", `<a class="btn r" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo ${esc(CONFIG.phone)} để nhận báo giá</a>`);
 put("lienHe", `<p>Điện thoại/Zalo: <a href="tel:${esc(CONFIG.zalo)}">${esc(CONFIG.phone)}</a></p><p>Email: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></p>
   <h2>Chủ sở hữu website</h2>${ownerRows}<p><a class="btn" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo cho shop</a></p>`);
 

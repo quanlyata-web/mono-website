@@ -22,13 +22,14 @@ header .w{display:flex;align-items:center;gap:20px;height:64px}
 .logo .chu{height:18px}
 @media(max-width:700px){.logo{gap:7px}.logo img{height:36px}.logo .chu{height:14px}}
 .logo-chan{display:block;height:120px;width:auto;margin-bottom:10px}
-nav{display:flex;gap:22px;margin-inline-start:auto}
+nav{display:flex;gap:11px;font-size:15px;white-space:nowrap;margin-inline-start:auto}
 nav a{text-decoration:none;font-weight:500}
 nav a:hover{color:var(--acc-dark)}
 .cartbtn{position:relative;min-height:44px;min-width:44px;border:0;background:none;display:flex;align-items:center;gap:6px;font-weight:700}
 .cartbtn i{font-style:normal;background:var(--acc);color:var(--on-acc);border-radius:999px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
 nav a[aria-current]{color:var(--acc-dark);font-weight:700}
-@media(max-width:1180px){header>.w:first-child{flex-wrap:wrap;height:auto;gap:0 20px;padding-block:10px 0}nav{order:9;flex:0 0 100%;margin:0;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:10px 0;white-space:nowrap}#openSearch{margin-inline-start:auto}html{scroll-padding-top:116px}}
+@media(min-width:1270px){header .w{gap:12px}}
+@media(max-width:1269px){header>.w:first-child{flex-wrap:wrap;height:auto;gap:0 20px;padding-block:10px 0}nav{order:9;gap:22px;font-size:16px;flex:0 0 100%;margin:0;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:10px 0;white-space:nowrap}#openSearch{margin-inline-start:auto}html{scroll-padding-top:116px}}
 /* hero */
 /* shop */
 section{padding-block:56px}
