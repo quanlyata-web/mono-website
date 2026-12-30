@@ -117,6 +117,17 @@ const CONFIG = {
     { id:"ms456", name:"Jean mác da MS456", type:"Jean", price:136800, old:180000, colors:["den","xanhdam","xanhnhat"], out:["den","xanhdam","xanhnhat"], photo:"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/79371995a18741e299c4865d11552185~tplv-aphluv4xwc-resize-jpeg:1200:1200.jpeg", trim:12, crops:{ den:[10.4,21.6,40], xanhdam:[54.4,21.6,40], xanhnhat:[32.8,58.4,39.2] }, desc:"Vải jean, dễ phối đồ hằng ngày. Free size 54 – 62 cm." }
   ],
 
+  // ---------- CÁC DÒNG NÓN ĐẶT THEO YÊU CẦU (trang /dat-theo-yeu-cau) ----------
+  // Chưa có photo thì web vẽ hình minh hoạ theo hinh (ket, snapback, luoi, taibeo, nuadau) và mau.
+  // Có ảnh thật thì thêm photo:"images/dat-non-ket.jpg".
+  datRieng: [
+    { ten:"Nón kết (lưỡi trai)", mota:"Dáng cong quen thuộc, hợp làm nón đồng phục.", hinh:"ket", mau:"#1f7a4d" },
+    { ten:"Nón snapback", mota:"Lưỡi ngang, trẻ trung, hợp làm nón nhóm, nón thương hiệu.", hinh:"snapback", mau:"#23426b" },
+    { ten:"Nón phối lưới", mota:"Phía sau bằng lưới, đội thoáng khi đi ngoài trời.", hinh:"luoi", mau:"#b3202a" },
+    { ten:"Nón tai bèo", mota:"Vành tròn che nắng, hợp đi du lịch, dã ngoại.", hinh:"taibeo", mau:"#55603f" },
+    { ten:"Nón nửa đầu", mota:"Không có phần nóc, gọn nhẹ, hợp sự kiện, chạy bộ.", hinh:"nuadau", mau:"#eebb2d" }
+  ],
+
   // ---------- SIZE, CÁCH MUA, HỎI ĐÁP [MẪU] ----------
   sizes: [["Free size, chỉnh được phía sau","54 – 62 cm"]],
   steps: [["Chọn mẫu và màu","Bấm vào nón, chọn màu và số lượng."],["Để lại thông tin","Tên, số điện thoại, địa chỉ – không cần tạo tài khoản."],["MONOVNA gọi xác nhận","Shop gọi lại xác nhận đơn và thời gian giao."],["Nhận hàng, kiểm tra","Xem nón ưng rồi mới trả tiền cho shipper."]],

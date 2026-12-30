@@ -63,8 +63,22 @@ function cap(hex, o = {}) {
     <circle cx="78" cy="52" r="2.5" fill="${seam}"/><circle cx="130" cy="48" r="2.5" fill="${seam}"/>
     ${brim}
     <ellipse cx="${o.flat?108:106}" cy="${o.flat?17:25}" rx="7" ry="3.5" fill="${hex}"/><ellipse cx="${o.flat?108:106}" cy="${o.flat?17:25}" rx="7" ry="3.5" fill="rgba(0,0,0,.2)"/>
-    ${o.logo ? `<text x="110" y="72" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="15" fill="${light?"#111":"#fff"}" transform="rotate(-4 110 72)">MONOVNA</text>` : ""}
+    ${o.logo ? `<text x="${o.logo === true ? 110 : 101}" y="72" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="15" fill="${light?"#111":"#fff"}" transform="rotate(-4 110 72)">${o.logo === true ? "MONOVNA" : esc(o.logo)}</text>` : ""}
   </svg>`;
+}
+/* hình minh hoạ cho các dòng nón đặt theo yêu cầu */
+function hinhDat(d) {
+  const chu = (x, y) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="16" fill="${/^#(f|e|d)/i.test(d.mau) ? "#111" : "#fff"}">LOGO</text>`;
+  const khung = trong => `<svg viewBox="0 0 220 140" role="img" aria-label="${esc(d.ten)}"><ellipse cx="110" cy="120" rx="92" ry="8" fill="rgba(0,0,0,.12)"/>${trong}</svg>`;
+  if (d.hinh === "taibeo") {
+    const vanh = "M58 78 C84 88 136 88 162 78 L198 108 C172 126 48 126 22 108 Z", than = "M58 80 L68 32 C74 20 146 20 152 32 L162 80 C136 90 84 90 58 80 Z";
+    return khung(`<path d="${vanh}" fill="${d.mau}"/><path d="${vanh}" fill="rgba(0,0,0,.18)"/><path d="M42 94 C80 108 140 108 178 94 M32 102 C74 118 146 118 188 102" stroke="rgba(255,255,255,.22)" stroke-width="1.5" fill="none"/><path d="${than}" fill="${d.mau}"/><path d="M68 34 C84 42 136 42 152 34" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none"/>${chu(110, 66)}`);
+  }
+  if (d.hinh === "nuadau") {
+    const luoi = "M44 88 C80 74 140 74 176 88 C190 104 184 116 172 118 C140 104 80 104 48 118 C36 116 30 104 44 88 Z", bang = "M36 56 C76 42 144 42 184 56 L178 92 C140 78 80 78 42 92 Z";
+    return khung(`<path d="M36 56 C60 28 160 28 184 56 C144 42 76 42 36 56 Z" fill="${d.mau}"/><path d="M36 56 C60 28 160 28 184 56 C144 42 76 42 36 56 Z" fill="rgba(0,0,0,.35)"/><path d="${luoi}" fill="${d.mau}"/><path d="${luoi}" fill="rgba(0,0,0,.15)"/><path d="${bang}" fill="${d.mau}"/>${chu(110, 69)}`);
+  }
+  return cap(d.mau, { flat: d.hinh === "snapback", mesh: d.hinh === "luoi", logo: "LOGO", label: d.ten });
 }
 const photoOf = (p, c) => (p.photos && p.photos[c]) || p.photo;
 const inStock = (p, c) => !(p.out || []).includes(c);
@@ -275,7 +289,8 @@ $("ov").onclick = hideAll;
 addEventListener("keydown", e => { if (e.key === "Escape" && $("ov").classList.contains("on")) hideAll(); });
 let tt; function toast(m) { $("toast").textContent = m; $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("on"), 1800); }
 
-put("datZalo", `<a class="btn r" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo ${esc(CONFIG.phone)} để nhận báo giá</a>`);
+put("datRieng", CONFIG.datRieng.map(d => `<div class="card"><div class="pic">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.ten)}" loading="lazy">` : hinhDat(d)}</div><div class="in"><h3>${esc(d.ten)}</h3><p>${esc(d.mota)}</p></div></div>`).join(""));
+put("datZalo", `<a class="btn r" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo ${esc(CONFIG.phone)}</a>`);
 put("lienHe", `<p>Điện thoại/Zalo: <a href="tel:${esc(CONFIG.zalo)}">${esc(CONFIG.phone)}</a></p><p>Email: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></p>
   <h2>Chủ sở hữu website</h2>${ownerRows}<p><a class="btn" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo cho shop</a></p>`);
 

@@ -207,3 +207,8 @@ a.cat{text-decoration:none}
 .trang li{margin:8px 0}
 .trang h2{font-size:24px;margin-top:32px}
 .trang .chips{max-width:100%}
+/* trang đặt nón theo yêu cầu */
+.dong{margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.dong p{margin:0;color:var(--mute);font-size:15px}
+.dong .card:hover{outline:0;border-color:var(--line)}
+@media(max-width:600px){.dong{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dong .in{padding:12px}.dong h3{font-size:17px}}
