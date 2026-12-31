@@ -41,21 +41,23 @@ const CONFIG = {
 
   // ---------- CHỮ QUẢNG CÁO TRÊN TRANG [MẪU] ----------
   announce: "Miễn phí giao hàng khi mua từ 2 nón · Kiểm tra hàng rồi mới trả tiền",
-  // items: 3 nón trên banner. id và color lấy từ danh sách sản phẩm, crop = [trái, trên, rộng] tính theo % của ảnh photo.
-  slides: [
-    { tag:"Hàng mới về", title:"Cá tính từ chiếc nón", text:"Snapback và kaki phối lưới, đội thoáng, hợp phong cách đường phố.", btn:"Xem hàng mới", type:"Tất cả", bg:"#eceef1", items:[
-      { id:"ms476", color:"trang", crop:[0.3,34.5,32.6] },
-      { id:"ms475", color:"den", crop:[3.9,11.8,45.5] },
-      { id:"ms476", color:"ranri", crop:[67,17.8,32.6] } ] },
-    { tag:"Bộ sưu tập Jean", title:"Chất jean, đội là hợp", text:"Nón jean bụi bặm, dễ phối với áo thun, sơ mi hay áo khoác.", btn:"Xem nón jean", type:"Jean", bg:"#dce8f2", items:[
-      { id:"ms466", color:"xanhnhat", crop:[35.8,58.9,32.1] },
-      { id:"ms331", color:"trangxanh", crop:[54.6,31.6,40.8] },
-      { id:"ms466", color:"xanhdam", crop:[54.1,18.4,32.6] } ] },
-    { tag:"Ưu đãi giao hàng", title:"Mua 2 nón, miễn phí ship", text:"Chọn 2 mẫu bất kỳ, MONOVNA giao tận nơi không tính phí giao hàng.", btn:"Chọn 2 nón", type:"Tất cả", bg:"#f3eade", items:[
-      { id:"ms468", color:"do", crop:[17.2,16.8,32.6] },
-      { id:"ms468", color:"reu", crop:[16.8,57.9,32.9] },
-      { id:"ms468", color:"den", crop:[57,16.8,32.6] } ] }
-  ],
+  // Trang chủ. sp:[mã nón, màu] lấy từ danh sách sản phẩm. Muốn dùng ảnh riêng thì thêm photo:"images/ten-anh.jpg" (ảnh vuông).
+  trangChu: {
+    // khung ưu đãi: 6 nón kèm giá, giá tự lấy theo danh sách sản phẩm
+    uuDai: { nho:"Ưu đãi giao hàng", ten:"Mua 2 nón, miễn phí ship", non:[["ms429","do"],["ms474","xanhnhat"],["ms469","den"],["ms331","trangxanh"],["ms461","den"],["ms427","do"]] },
+    anhLon: { sp:["ms475","den"], nho:"Hàng mới về", ten:"Cá tính từ chiếc nón", link:"Xem hàng mới", url:"/san-pham" },
+    nhom: [
+      { nho:"Nón jean & nón kaki", ten:"Dễ phối, đội mỗi ngày.", mota:"Jean bụi bặm hợp áo thun, sơ mi hay áo khoác. Kaki gọn gàng cho ngày đi làm, đi học.", o:[
+        { sp:["ms466","xanhnhat"], nho:"Bụi bặm, dễ phối", link:"Xem nón jean", url:"/non-jean" },
+        { sp:["ms293","do"], nho:"Gọn gàng mỗi ngày", link:"Xem nón kaki", url:"/non-kaki" } ] },
+      { nho:"Snapback & nón phối lưới", ten:"Đội thoáng, chất đường phố.", mota:"Snapback lưỡi ngang cá tính. Nón phối lưới phía sau, thoáng khi đội lâu.", o:[
+        { sp:["ms446","den"], nho:"Lưỡi ngang cá tính", link:"Xem nón snapback", url:"/non-snapback" },
+        { sp:["ms440","trang"], nho:"Thoáng khi đội lâu", link:"Xem nón phối lưới", url:"/non-phoi-luoi" } ] },
+      { nho:"Nón dù & đặt theo yêu cầu", ten:"Nhẹ khi vận động, riêng cho nhóm.", mota:"Nón dù nhẹ, hợp khi chơi thể thao. Cần nón in, thêu logo cho công ty, lớp học hay sự kiện thì đặt riêng từ 5 nón.", o:[
+        { sp:["ms431","trang"], nho:"Nhẹ và thoáng", link:"Xem nón dù", url:"/non-du" },
+        { sp:["ms454","den"], nho:"Từ 5 đến 1.000 nón", link:"Đặt nón theo yêu cầu", url:"/dat-theo-yeu-cau" } ] }
+    ]
+  },
   policies: [["Miễn phí giao hàng","Cho đơn từ 2 nón"],["Kiểm tra trước khi nhận","Ưng mới trả tiền"],["Đổi mẫu trong 7 ngày","Nón chưa qua sử dụng"],["Tư vấn qua Zalo","Chọn mẫu, chọn size"]],
 
   // ---------- BẢNG MÀU ----------

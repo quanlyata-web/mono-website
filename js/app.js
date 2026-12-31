@@ -33,7 +33,7 @@ document.body.insertAdjacentHTML("beforeend", `<div class="float" id="float"></d
 const put = (id, html) => { if ($(id)) $(id).innerHTML = html; };
 const on = (id, ev, fn) => { if ($(id)) $(id).addEventListener(ev, fn); };
 const NHOM = document.body.dataset.nhom || ""; // trang của một nhóm nón, ví dụ "Jean"
-const TRANG_CHU = !!$("slider");
+const TRANG_CHU = document.body.dataset.trang === "chu";
 const vnd = n => n.toLocaleString("vi-VN") + "đ";
 const P = Object.fromEntries(CONFIG.products.map(p => [p.id, p]));
 let uid = 0;
@@ -94,28 +94,6 @@ const capOf = (p, c) => hasCrop(p, c) ? cropOf(p, c) : photoOf(p, c) ? `<img src
 
 /* liên hệ */
 $("ann").textContent = CONFIG.announce;
-if (TRANG_CHU) {
-const slideTile = ({ id, color, crop: [x, y, w] }) => {
-  const p = P[id], pct = n => (n / w * 100).toFixed(2) + "%", h = w * 1.25;
-  return `<button class="tile" data-p="${id}" data-c="${color}" aria-label="Xem ${esc(p.name)}, màu ${esc(CONFIG.colors[color][0])}, ${vnd(p.price)}">
-    <img src="${esc(p.photo.replace("1200:1200", "1600:1600"))}" referrerpolicy="no-referrer" alt="" style="width:${pct(100)};left:${pct(-x)};top:${(-y / h * 100).toFixed(2)}%">
-    <span>${vnd(p.price)}</span></button>`;
-};
-$("slider").innerHTML = CONFIG.slides.map((x,i) => `<div class="slide" style="background:${x.bg}" aria-label="Banner ${i+1}"><div class="w">
-  <div class="txt"><span class="eyebrow">${esc(x.tag)}</span>${i ? `<h2>${esc(x.title)}</h2>` : `<h1>${esc(x.title)}</h1>`}<p>${esc(x.text)}</p>
-  <a class="btn" href="#shop" data-type="${esc(x.type)}">${esc(x.btn)}</a></div>
-  <div class="tiles">${x.items.map(slideTile).join("")}</div></div></div>`).join("");
-$("slider").addEventListener("click", e => { const t = e.target.closest("[data-p]"); if (t) return openP(t.dataset.p, t.dataset.c); const a = e.target.closest("[data-type]"); if (a && a.dataset.type) { filter = a.dataset.type; drawGrid(); } });
-const slides = [...$("slider").children];
-let si = 0;
-const go = i => { si = (i + slides.length) % slides.length; $("slider").scrollTo({ left: slides[si].offsetLeft, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
-$("sctl").innerHTML = `<button data-s="-1" aria-label="Banner trước">‹</button>${slides.map((_,i) => `<button class="dot" data-d="${i}" aria-label="Banner ${i+1}"></button>`).join("")}<button data-s="1" aria-label="Banner sau">›</button>`;
-$("sctl").onclick = e => { const b = e.target.closest("button"); if (!b) return; b.dataset.d ? go(+b.dataset.d) : go(si + +b.dataset.s); };
-$("slider").addEventListener("keydown", e => { if (e.key==="ArrowRight") go(si+1); if (e.key==="ArrowLeft") go(si-1); });
-const dotsSync = () => { si = Math.round($("slider").scrollLeft / Math.max(1,$("slider").clientWidth)); $("sctl").querySelectorAll(".dot").forEach((d,i) => d.setAttribute("aria-current", i===si)); };
-$("slider").addEventListener("scroll", () => requestAnimationFrame(dotsSync)); dotsSync();
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) setInterval(() => { if (!document.hidden && !$("slider").matches(":hover,:focus-within")) go(si+1); }, 5000);
-}
 const icons = ['<path d="M4 12h20v14H4zM24 17h7l5 5v4H24z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="11" cy="28" r="3"/><circle cx="30" cy="28" r="3"/>','<path d="M8 20l8 8 16-16" fill="none" stroke="currentColor" stroke-width="3"/>','<path d="M30 14a12 12 0 1 0 2 10M30 6v8h-8" fill="none" stroke="currentColor" stroke-width="2.5"/>','<path d="M6 8h28v18H16l-8 6v-6H6z" fill="none" stroke="currentColor" stroke-width="2.5"/>'];
 put("pol", CONFIG.policies.map(([a,b],i) => `<div><svg viewBox="0 0 40 36" style="color:var(--acc)" fill="currentColor" aria-hidden="true">${icons[i%4]}</svg><div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join(""));
 $("float").innerHTML = `<a href="${esc(zaloUrl)}" target="_blank" rel="noopener" style="background:#0068ff" aria-label="Chat Zalo">Zalo</a>` +
@@ -147,6 +125,7 @@ function drawGrid() {
   let list = CONFIG.products.filter(p => (filter==="Tất cả" || p.type===filter) && (!query || norm(p.name+" "+p.type+" "+p.desc).includes(norm(query))));
   if (sort) list = [...list].sort((a,b) => sort==="asc" ? a.price-b.price : b.price-a.price);
   put("grid", list.length ? list.map(card).join("") : `<p style="color:var(--mute)">Không tìm thấy mẫu nào phù hợp.</p>`);
+  put("soMau", list.length + " mẫu");
   put("best", CONFIG.products.filter(p => p.best).map(card).join(""));
 }
 put("cats", types.slice(1).map(t => { const p = CONFIG.products.find(x => x.type===t); return `<a class="cat" href="${urlNhom(t)}">${capOf(p, firstColor(p))}Nón ${esc(t === t.toUpperCase() ? t : t.toLowerCase())}</a>`; }).join(""));
@@ -179,13 +158,14 @@ function drawP() {
   const p = P[cur.id], gone = !inStock(p, cur.color);
   $("pm").innerHTML = `<button class="x" data-a="close" aria-label="Đóng">×</button><div class="pmw">
     <div class="pic">${capOf(p, cur.color)}</div>
-    <div class="in"><h2 style="font-size:30px">${esc(p.name)}</h2>
-      <div class="price">${vnd(p.price)}${p.old ? `<s>${vnd(p.old)}</s>` : ""}</div>
-      <p style="margin:0;color:var(--mute)">${esc(p.desc)}</p>
-      <b>Màu: ${CONFIG.colors[cur.color][0]}${gone ? " (hết hàng)" : ""}</b>
-      <div class="sw">${p.colors.map(c => `<button data-c="${c}" aria-pressed="${c===cur.color}"><span style="background:${CONFIG.colors[c][1]}"></span>${CONFIG.colors[c][0]}</button>`).join("")}</div>
-      <div class="qty"><button data-a="-" aria-label="Bớt">−</button><output>${cur.qty}</output><button data-a="+" aria-label="Thêm">+</button></div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px">${gone ? `<button class="btn o" disabled>Hết hàng</button>` : `<button class="btn o" data-a="add">Thêm vào giỏ</button><button class="btn r" data-a="buy">Đặt ngay</button>`}</div>
+    <div class="in"><h2>${esc(p.name)}</h2>
+      <div class="gia"><div class="price">${vnd(p.price)}${p.old ? `<s>${vnd(p.old)}</s>` : ""}</div><small>Miễn ship từ ${CONFIG.freeShipQty} nón</small></div>
+      <p>${esc(p.desc)}</p>
+      <div><p class="nhan">Màu: ${CONFIG.colors[cur.color][0]}${gone ? " (hết hàng)" : ""}</p>
+      <div class="sw">${p.colors.map(c => `<button data-c="${c}" aria-pressed="${c===cur.color}" aria-label="Màu ${CONFIG.colors[c][0]}" title="${CONFIG.colors[c][0]}">${capOf(p, c)}</button>`).join("")}</div></div>
+      <p><a href="/chon-size">Hướng dẫn chọn size</a></p>
+      <div><p class="nhan">Số lượng</p><div class="qty"><button data-a="-" aria-label="Bớt">−</button><output>${cur.qty}</output><button data-a="+" aria-label="Thêm">+</button></div></div>
+      ${gone ? `<button class="btn o" disabled>Hết hàng</button>` : `<button class="btn" data-a="add">Thêm vào giỏ hàng</button><button class="btn o" data-a="buy">Đặt ngay</button>`}
     </div></div>`;
 }
 $("pm").onclick = e => {
@@ -289,15 +269,20 @@ $("ov").onclick = hideAll;
 addEventListener("keydown", e => { if (e.key === "Escape" && $("ov").classList.contains("on")) hideAll(); });
 let tt; function toast(m) { $("toast").textContent = m; $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("on"), 1800); }
 
-/* ảnh của trang đặt nón: ảnh thật, hoặc ảnh mẫu có sẵn, hoặc hình vẽ */
-const anhDat = d => d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.ten || d.nho)}" loading="lazy">` : d.sp && P[d.sp[0]] ? capOf(P[d.sp[0]], d.sp[1]) : hinhDat(d);
-put("datRieng", CONFIG.datRieng.map(d => `<div class="card"><div class="pic">${anhDat(d)}</div><div class="in"><h3>${esc(d.ten)}</h3><p>${esc(d.mota)}</p></div></div>`).join(""));
-document.querySelectorAll("[data-anh]").forEach(o => {
-  const d = CONFIG.datAnh[o.dataset.anh];
-  o.innerHTML = `${anhDat(d)}<span class="chu-o"><small>${esc(d.nho)}</small><u>${esc(d.link)}</u></span>`;
-  o.href = d.url || zaloUrl;
-  if (!d.url) { o.target = "_blank"; o.rel = "noopener"; }
-});
+/* ô ảnh lớn: ảnh thật, hoặc ảnh mẫu có sẵn, hoặc hình vẽ */
+const anhO = d => d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.ten || d.nho)}" loading="lazy">` : d.sp && P[d.sp[0]] ? capOf(P[d.sp[0]], d.sp[1]) : hinhDat(d);
+const oAnh = d => `<a class="oanh" href="${esc(d.url || zaloUrl)}"${d.url ? "" : ' target="_blank" rel="noopener"'}>${anhO(d).replace("1200:1200", "1600:1600")}<span class="chu-o"><small>${esc(d.nho)}</small>${d.ten ? `<strong>${esc(d.ten)}</strong>` : ""}<u>${esc(d.link)}</u></span></a>`;
+put("datRieng", CONFIG.datRieng.map(d => `<div class="card"><div class="pic">${anhO(d)}</div><div class="in"><h3>${esc(d.ten)}</h3><p>${esc(d.mota)}</p></div></div>`).join(""));
+document.querySelectorAll("[data-anh]").forEach(o => { o.outerHTML = oAnh(CONFIG.datAnh[o.dataset.anh]); });
+
+/* trang chủ: khung ưu đãi, ảnh lớn và các nhóm nón */
+if (TRANG_CHU) {
+  const { uuDai, anhLon, nhom } = CONFIG.trangChu;
+  put("mo", `<div class="uudai"><div class="tren"><small>${esc(uuDai.nho)}</small><h2>${esc(uuDai.ten)}</h2></div><div class="sau">${uuDai.non.filter(([id]) => P[id]).map(([id, c]) => { const p = P[id];
+    return `<button data-p="${id}" data-c="${c}" aria-label="Xem ${esc(p.name)}, ${vnd(p.price)}">${capOf(p, c)}<span>${esc(p.name)}</span><b>${vnd(p.price)}</b>${p.old ? `<s>${vnd(p.old)}</s>` : ""}</button>`; }).join("")}</div></div>` + oAnh(anhLon));
+  on("mo", "click", e => { const b = e.target.closest("[data-p]"); if (b) openP(b.dataset.p, b.dataset.c); });
+  put("nhomLon", nhom.map((n, i) => `<section class="${i % 2 ? "nen" : ""}"><div class="w"><div class="hai"><div><small>${esc(n.nho)}</small><h2>${esc(n.ten)}</h2></div><p>${esc(n.mota)}</p></div><div class="doi">${n.o.map(oAnh).join("")}</div></div></section>`).join(""));
+}
 put("datZalo", `<a class="btn r" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo ${esc(CONFIG.phone)}</a>`);
 put("lienHe", `<p>Điện thoại/Zalo: <a href="tel:${esc(CONFIG.zalo)}">${esc(CONFIG.phone)}</a></p><p>Email: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></p>
   <h2>Chủ sở hữu website</h2>${ownerRows}<p><a class="btn" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo cho shop</a></p>`);
