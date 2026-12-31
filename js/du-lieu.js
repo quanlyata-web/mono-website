@@ -119,14 +119,22 @@ const CONFIG = {
 
   // ---------- CÁC DÒNG NÓN ĐẶT THEO YÊU CẦU (trang /dat-theo-yeu-cau) ----------
   // Chưa có photo thì web vẽ hình minh hoạ theo hinh (ket, snapback, luoi, taibeo, nuadau) và mau.
-  // Có ảnh thật thì thêm photo:"images/dat-non-ket.jpg".
+  // sp:[mã nón, màu] = mượn ảnh một mẫu nón có sẵn trong danh sách sản phẩm.
+  // Có ảnh nón đã làm cho khách thì thêm photo:"images/dat-non-ket.jpg" (ảnh vuông), web ưu tiên ảnh này.
   datRieng: [
-    { ten:"Nón kết (lưỡi trai)", mota:"Dáng cong quen thuộc, hợp làm nón đồng phục.", hinh:"ket", mau:"#1f7a4d" },
-    { ten:"Nón snapback", mota:"Lưỡi ngang, trẻ trung, hợp làm nón nhóm, nón thương hiệu.", hinh:"snapback", mau:"#23426b" },
-    { ten:"Nón phối lưới", mota:"Phía sau bằng lưới, đội thoáng khi đi ngoài trời.", hinh:"luoi", mau:"#b3202a" },
+    { ten:"Nón kết (lưỡi trai)", mota:"Dáng cong quen thuộc, hợp làm nón đồng phục.", hinh:"ket", sp:["ms468","den"], mau:"#1f7a4d" },
+    { ten:"Nón snapback", mota:"Lưỡi ngang, trẻ trung, hợp làm nón nhóm, nón thương hiệu.", hinh:"snapback", sp:["ms464","den"], mau:"#23426b" },
+    { ten:"Nón phối lưới", mota:"Phía sau bằng lưới, đội thoáng khi đi ngoài trời.", hinh:"luoi", sp:["ms475","den"], mau:"#b3202a" },
     { ten:"Nón tai bèo", mota:"Vành tròn che nắng, hợp đi du lịch, dã ngoại.", hinh:"taibeo", mau:"#55603f" },
     { ten:"Nón nửa đầu", mota:"Không có phần nóc, gọn nhẹ, hợp sự kiện, chạy bộ.", hinh:"nuadau", mau:"#eebb2d" }
   ],
+
+  // Ảnh lớn trên trang đặt nón: o1 cạnh khung giới thiệu, o2 và o3 ở phần "Nón của riêng nhóm mình".
+  datAnh: {
+    o1: { sp:["ms474","xanhnhat"], nho:"Thêu logo, thêu chữ", link:"Xem mẫu nón có sẵn", url:"/san-pham" },
+    o2: { sp:["ms454","den"], nho:"Công ty, cửa hàng", link:"Nhắn Zalo báo giá" },
+    o3: { sp:["ms293","do"], nho:"Lớp học, nhóm, sự kiện", link:"Nhắn Zalo báo giá" }
+  },
 
   // ---------- SIZE, CÁCH MUA, HỎI ĐÁP [MẪU] ----------
   sizes: [["Free size, chỉnh được phía sau","54 – 62 cm"]],

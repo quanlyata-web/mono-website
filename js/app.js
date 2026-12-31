@@ -289,7 +289,15 @@ $("ov").onclick = hideAll;
 addEventListener("keydown", e => { if (e.key === "Escape" && $("ov").classList.contains("on")) hideAll(); });
 let tt; function toast(m) { $("toast").textContent = m; $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("on"), 1800); }
 
-put("datRieng", CONFIG.datRieng.map(d => `<div class="card"><div class="pic">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.ten)}" loading="lazy">` : hinhDat(d)}</div><div class="in"><h3>${esc(d.ten)}</h3><p>${esc(d.mota)}</p></div></div>`).join(""));
+/* ảnh của trang đặt nón: ảnh thật, hoặc ảnh mẫu có sẵn, hoặc hình vẽ */
+const anhDat = d => d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.ten || d.nho)}" loading="lazy">` : d.sp && P[d.sp[0]] ? capOf(P[d.sp[0]], d.sp[1]) : hinhDat(d);
+put("datRieng", CONFIG.datRieng.map(d => `<div class="card"><div class="pic">${anhDat(d)}</div><div class="in"><h3>${esc(d.ten)}</h3><p>${esc(d.mota)}</p></div></div>`).join(""));
+document.querySelectorAll("[data-anh]").forEach(o => {
+  const d = CONFIG.datAnh[o.dataset.anh];
+  o.innerHTML = `${anhDat(d)}<span class="chu-o"><small>${esc(d.nho)}</small><u>${esc(d.link)}</u></span>`;
+  o.href = d.url || zaloUrl;
+  if (!d.url) { o.target = "_blank"; o.rel = "noopener"; }
+});
 put("datZalo", `<a class="btn r" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo ${esc(CONFIG.phone)}</a>`);
 put("lienHe", `<p>Điện thoại/Zalo: <a href="tel:${esc(CONFIG.zalo)}">${esc(CONFIG.phone)}</a></p><p>Email: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></p>
   <h2>Chủ sở hữu website</h2>${ownerRows}<p><a class="btn" href="${esc(zaloUrl)}" target="_blank" rel="noopener">Nhắn Zalo cho shop</a></p>`);
