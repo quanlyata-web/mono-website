@@ -13,7 +13,7 @@ if (!CONFIG.choGoogle) {
   document.head.append(m);
 }
 
-const ownerRows = [["Tên", CONFIG.owner.name], ["Người đại diện", CONFIG.owner.represent], ["Địa chỉ", CONFIG.owner.address]]
+const ownerRows = [["Tên", CONFIG.owner.name], ["Chủ hộ kinh doanh", CONFIG.owner.represent], ["Địa chỉ", CONFIG.owner.address]]
   .map(([k, v]) => `<p>${k}: ${v ? esc(v) : "đang cập nhật"}</p>`).join("");
 $("fOwner").innerHTML = ownerRows + `<p><a href="/chinh-sach#chu-so-huu">Xem đầy đủ thông tin chủ sở hữu</a></p>`;
 $("fPhone").textContent = "Điện thoại/Zalo: " + CONFIG.phone;
