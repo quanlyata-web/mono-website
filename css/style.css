@@ -259,3 +259,61 @@ a.cat{text-decoration:none}
 @media(max-width:860px){.tc .grid:not(.dong){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
 @media(max-width:700px){.chu-o strong{font-size:36px}.sau b{font-size:15px}.sau s{display:block;margin:0}}
 @media(min-width:701px){#mo .oanh{aspect-ratio:auto;container-type:size}#mo .oanh .crop{position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100cqw,100cqh)}}
+/* kiểu tạp chí: đầu trang, chân trang, chi tiết nón và giỏ hàng */
+.ib svg,.cartbtn svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+.cartbtn i{min-width:19px;height:19px;font-size:12px;padding:0 5px;margin-inline-start:-14px;margin-top:-14px}
+.tc footer{background:#000;border:0;font-size:14px;padding-top:40px}
+.tc footer .w{max-width:1200px;grid-template-columns:1fr 1fr 1fr 2fr;gap:36px 28px}
+.tc footer .w>div:nth-child(6){grid-column:span 2}
+.tc footer #fPolicies{columns:2;column-gap:28px}
+.tc footer a{text-decoration:none}
+.tc footer a:hover{text-decoration:underline}
+.tc footer b{color:#fff;font-size:15px}
+.tc .logo-chan{height:90px}
+.tc .btn{font-weight:500}
+.tc #pm{border-radius:0}
+.tc #pm .pic{padding:0;align-self:start}
+.tc #pm .in{padding:36px 32px 28px;gap:16px}
+.tc #pm h2{font:400 24px/1.35 "Be Vietnam Pro",sans-serif;text-transform:none;padding-inline-end:28px}
+.tc #pm p{margin:0;color:var(--mute);font-size:15px}
+.tc #pm .nhan{font-size:14px;margin-bottom:8px}
+.tc #pm p a{text-underline-offset:4px}
+.gia{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.gia small{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;text-transform:none;letter-spacing:0}
+.tc .sw button{width:60px;height:60px;padding:3px;border-radius:50%;overflow:hidden}
+.tc .sw button[aria-pressed=true]{border:1.5px solid var(--ink)}
+.tc .sw img,.tc .sw .crop{border-radius:50%}
+.tc .sw button>img{width:100%;height:100%;object-fit:cover}
+.tc .sw .crop img{position:absolute;max-width:none;border-radius:0}
+.tc .sw svg,.tc .sw .crop{width:100%;height:auto;border:0}
+.tc .line small{text-transform:none;letter-spacing:0}
+.tc .qty,.tc form input,.tc form textarea,.tc .line .th{border-radius:0}
+.tc .btn.o{border-width:1px}
+/* kiểu tạp chí: trang nhóm nón */
+.tc .trang{padding-block:24px 64px}
+.tc .duong{font-size:13px;margin-bottom:36px}
+.tc .trang h1{text-transform:none;font-size:clamp(34px,4vw,46px)}
+.tc .gt{font-size:15px;color:var(--mute);margin:12px 0 30px}
+.tc .trang .head{align-items:center;margin-bottom:18px;gap:8px 24px}
+.tc .chips a{border:0;padding:0;margin-inline-end:16px;background:none;font-size:14px;font-weight:400;color:var(--mute);text-underline-offset:7px}
+.tc .chips a:hover,.tc .chips a[aria-current]{background:none;color:var(--ink);text-decoration:underline}
+.tc .trang .tools{flex-wrap:nowrap;font-size:14px;color:var(--mute)}
+.tc .trang .tools select{border:0;padding:0;background:none;color:var(--ink)}
+.tc .trang .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 8px}
+.tc .trang .card h3{font-weight:400;font-size:15px;line-height:1.4}
+.tc .trang .price{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;font-size:15px}
+.tc .trang .price s{order:-1;margin:0;font-size:13px}
+.tc main .pol{background:#000;color:#fff;border:0;border-bottom:1px solid #2b2b2b;padding-block:28px}
+.tc[data-trang] main .pol{background:none;color:inherit;border-block:1px solid var(--line)}
+.tc:not([data-trang]) .pol span{color:#bdbdbd}
+/* kiểu tạp chí: trang chữ (chọn size, hỏi đáp, liên hệ, chính sách) */
+.tc .cot>:not(.duong){max-width:730px;margin-inline:auto}
+.tc .cot>.btn{display:flex;width:max-content;margin:24px auto 0 max(0px,calc(50% - 365px))}
+.tc .cot{color:#4a4a4a;font-size:15px;line-height:1.75}
+.tc .cot h1,.tc .cot h2,.tc .cot summary{color:var(--ink)}
+.tc .cot h1{margin-bottom:20px}
+.tc .cot h2{font:700 17px/1.5 "Be Vietnam Pro",sans-serif;text-transform:none;letter-spacing:0;margin-top:32px}
+.tc .cot summary{font-weight:500}
+@media(max-width:860px){.tc .trang .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 8px}.tc .duong{margin-bottom:22px}.tc .trang .chips{padding-bottom:0}}
+@media(max-width:760px){.tc #pm .in{padding:20px 20px 28px}}
+@media(max-width:700px){.tc footer .w{grid-template-columns:repeat(2,minmax(0,1fr))}.tc footer .w>div:first-child,.tc footer .w>div:nth-child(n+4){grid-column:1/-1}}

@@ -125,6 +125,7 @@ function drawGrid() {
   let list = CONFIG.products.filter(p => (filter==="Tất cả" || p.type===filter) && (!query || norm(p.name+" "+p.type+" "+p.desc).includes(norm(query))));
   if (sort) list = [...list].sort((a,b) => sort==="asc" ? a.price-b.price : b.price-a.price);
   put("grid", list.length ? list.map(card).join("") : `<p style="color:var(--mute)">Không tìm thấy mẫu nào phù hợp.</p>`);
+  put("soMau", list.length + " mẫu");
   put("best", CONFIG.products.filter(p => p.best).map(card).join(""));
 }
 put("cats", types.slice(1).map(t => { const p = CONFIG.products.find(x => x.type===t); return `<a class="cat" href="${urlNhom(t)}">${capOf(p, firstColor(p))}Nón ${esc(t === t.toUpperCase() ? t : t.toLowerCase())}</a>`; }).join(""));
@@ -157,13 +158,14 @@ function drawP() {
   const p = P[cur.id], gone = !inStock(p, cur.color);
   $("pm").innerHTML = `<button class="x" data-a="close" aria-label="Đóng">×</button><div class="pmw">
     <div class="pic">${capOf(p, cur.color)}</div>
-    <div class="in"><h2 style="font-size:30px">${esc(p.name)}</h2>
-      <div class="price">${vnd(p.price)}${p.old ? `<s>${vnd(p.old)}</s>` : ""}</div>
-      <p style="margin:0;color:var(--mute)">${esc(p.desc)}</p>
-      <b>Màu: ${CONFIG.colors[cur.color][0]}${gone ? " (hết hàng)" : ""}</b>
-      <div class="sw">${p.colors.map(c => `<button data-c="${c}" aria-pressed="${c===cur.color}"><span style="background:${CONFIG.colors[c][1]}"></span>${CONFIG.colors[c][0]}</button>`).join("")}</div>
-      <div class="qty"><button data-a="-" aria-label="Bớt">−</button><output>${cur.qty}</output><button data-a="+" aria-label="Thêm">+</button></div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px">${gone ? `<button class="btn o" disabled>Hết hàng</button>` : `<button class="btn o" data-a="add">Thêm vào giỏ</button><button class="btn r" data-a="buy">Đặt ngay</button>`}</div>
+    <div class="in"><h2>${esc(p.name)}</h2>
+      <div class="gia"><div class="price">${vnd(p.price)}${p.old ? `<s>${vnd(p.old)}</s>` : ""}</div><small>Miễn ship từ ${CONFIG.freeShipQty} nón</small></div>
+      <p>${esc(p.desc)}</p>
+      <div><p class="nhan">Màu: ${CONFIG.colors[cur.color][0]}${gone ? " (hết hàng)" : ""}</p>
+      <div class="sw">${p.colors.map(c => `<button data-c="${c}" aria-pressed="${c===cur.color}" aria-label="Màu ${CONFIG.colors[c][0]}" title="${CONFIG.colors[c][0]}">${capOf(p, c)}</button>`).join("")}</div></div>
+      <p><a href="/chon-size">Hướng dẫn chọn size</a></p>
+      <div><p class="nhan">Số lượng</p><div class="qty"><button data-a="-" aria-label="Bớt">−</button><output>${cur.qty}</output><button data-a="+" aria-label="Thêm">+</button></div></div>
+      ${gone ? `<button class="btn o" disabled>Hết hàng</button>` : `<button class="btn" data-a="add">Thêm vào giỏ hàng</button><button class="btn o" data-a="buy">Đặt ngay</button>`}
     </div></div>`;
 }
 $("pm").onclick = e => {
