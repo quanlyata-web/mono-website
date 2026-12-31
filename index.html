@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css">
@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"MONOVNA","alternateName":"monovna.vn","url":"https://monovna.vn/","inLanguage":"vi"}
 </script>
 </head>
-<body>
+<body class="tc" data-trang="chu">
 <div class="thu" id="thu" hidden></div>
 <div class="ann" id="ann"></div>
 <header><div class="w">
@@ -35,25 +35,20 @@
 </div><div class="srch" id="srch"><div class="w" style="height:auto"><input id="q" type="search" placeholder="Tìm nón: jean, dù, snapback, MS431…" aria-label="Tìm sản phẩm"></div></div></header>
 
 <main id="top">
-<div class="hero">
-<div class="slider" id="slider" tabindex="0" aria-label="Banner"></div>
-<div class="sctl" id="sctl"></div>
-</div>
+<h1 class="an">MONOVNA, nón kết lưỡi trai cho nam và nữ</h1>
+<section class="mo"><div class="w doi" id="mo"></div></section>
 
-<section style="padding-top:24px"><div class="w">
-  <div class="head"><h2>Danh mục nón</h2></div>
-  <div class="cats" id="cats"></div>
+<section><div class="w">
+  <div class="dau"><h2>Bán chạy nhất</h2><a href="/san-pham">Xem tất cả nón</a></div>
+  <div class="grid" id="best"></div>
 </div></section>
 
-<section style="padding-top:0"><div class="w">
-  <div class="head"><h2>Bán chạy nhất</h2><a href="/san-pham" style="font-weight:700">Xem tất cả</a></div>
-  <div class="row" id="best"></div>
-</div></section>
+<div id="nhomLon"></div>
 
 <div class="pol"><div class="w" id="pol"></div></div>
 
 <section id="shop"><div class="w">
-  <div class="head"><h2>Tất cả sản phẩm</h2><div class="tools"><select id="sort" aria-label="Sắp xếp"><option value="">Nổi bật</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option></select></div></div>
+  <div class="dau"><h2>Tất cả sản phẩm</h2><div class="tools"><select id="sort" aria-label="Sắp xếp"><option value="">Nổi bật</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option></select></div></div>
   <div class="chips" id="chips" role="group" aria-label="Lọc theo kiểu nón" style="margin-bottom:20px"></div>
   <div class="grid" id="grid"></div>
   <p class="note">Giá chưa gồm phí giao hàng. Phí giao hàng hiện trong giỏ trước khi đặt.</p>
