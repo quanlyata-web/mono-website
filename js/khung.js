@@ -9,6 +9,7 @@ const TRANG_NHOM = [
 ];
 const TRANG_TRO_GIUP = [
   { url: "/#why", ten: "Cách đặt hàng" },
+  { url: "/dat-theo-yeu-cau", ten: "Đặt nón theo yêu cầu" },
   { url: "/chon-size", ten: "Chọn size" },
   { url: "/hoi-dap", ten: "Hỏi đáp" },
   { url: "/lien-he", ten: "Liên hệ" }
