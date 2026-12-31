@@ -26,7 +26,7 @@ const CONFIG = {
     name: "HỘ KINH DOANH THỜI TRANG MONO", // tên hộ kinh doanh, công ty hoặc cá nhân
     represent: "Lê Thị Út Hiền",       // chủ hộ kinh doanh
     address: "Số 98 đường B1, Khu đô thị Đông Tăng Long, Phường Long Phước, Thành phố Hồ Chí Minh",
-    taxCode: ""                        // [CHƯA CÓ] mã số thuế, chỉ hiện ở trang chính sách
+    taxCode: "052194017502"            // mã số thuế, chỉ hiện ở trang chính sách
   },
 
   // ---------- NHẬN ĐƠN VÀ QUẢNG CÁO ----------
