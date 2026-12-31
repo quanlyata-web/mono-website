@@ -35,6 +35,8 @@ const on = (id, ev, fn) => { if ($(id)) $(id).addEventListener(ev, fn); };
 const NHOM = document.body.dataset.nhom || ""; // trang của một nhóm nón, ví dụ "Jean"
 const TRANG_CHU = document.body.dataset.trang === "chu";
 const vnd = n => n.toLocaleString("vi-VN") + "đ";
+// mẫu ghi an:true trong js/du-lieu.js thì không hiện ở bất cứ trang nào
+CONFIG.products = CONFIG.products.filter(p => !p.an);
 const P = Object.fromEntries(CONFIG.products.map(p => [p.id, p]));
 let uid = 0;
 

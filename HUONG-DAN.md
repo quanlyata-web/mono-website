@@ -14,6 +14,7 @@ Thêm ảnh thật:
 2. Trong `js/du-lieu.js`, sửa `photo` của mẫu nón thành `photo:"images/ms431.jpg"` (một ảnh chung), hoặc thêm `photos: { den: "images/ms431-den.jpg" }` (ảnh riêng từng màu). Khi đổi `photo` sang ảnh khác thì xoá phần `crops` và `trim` của mẫu đó.
 
 Báo hết hàng: thêm màu đã hết vào `out`, ví dụ `out:["den"]`.
+Ẩn một mẫu nón: thêm `an:true,` ngay sau mã nón, ví dụ `id:"ms436", an:true,`. Xoá `an:true,` là mẫu hiện lại.
 
 ## 2. Cho đơn hàng đổ về Google Sheet
 
