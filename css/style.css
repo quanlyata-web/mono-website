@@ -256,5 +256,5 @@ a.cat{text-decoration:none}
 .tc .why h2::after,.tc .fit h2::after,.tc #faq h2::after{display:none}
 @media(hover:none){.tc .quick{position:static;margin:10px 0 0;order:3}}
 @media(max-width:860px){.tc .grid:not(.dong){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
-@media(max-width:700px){.chu-o strong{font-size:36px}}
+@media(max-width:700px){.chu-o strong{font-size:36px}.sau b{font-size:15px}.sau s{display:block;margin:0}}
 @media(min-width:701px){#mo .oanh{aspect-ratio:auto;container-type:size}#mo .oanh .crop{position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100cqw,100cqh)}}
