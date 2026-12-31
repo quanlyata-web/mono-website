@@ -131,7 +131,7 @@ const CONFIG = {
 
   // Ảnh lớn trên trang đặt nón: o1 cạnh khung giới thiệu, o2 và o3 ở phần "Nón của riêng nhóm mình".
   datAnh: {
-    o1: { sp:["ms474","xanhnhat"], nho:"Thêu logo, thêu chữ", link:"Xem mẫu nón có sẵn", url:"/san-pham" },
+    o1: { sp:["ms466","xanhnhat"], nho:"Logo trên nón jean", link:"Xem mẫu nón có sẵn", url:"/san-pham" },
     o2: { sp:["ms454","den"], nho:"Công ty, cửa hàng", link:"Nhắn Zalo báo giá" },
     o3: { sp:["ms293","do"], nho:"Lớp học, nhóm, sự kiện", link:"Nhắn Zalo báo giá" }
   },
