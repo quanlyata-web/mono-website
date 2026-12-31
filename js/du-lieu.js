@@ -52,7 +52,7 @@ const CONFIG = {
         { sp:["ms293","do"], nho:"Gọn gàng mỗi ngày", link:"Xem nón kaki", url:"/non-kaki" } ] },
       { nho:"Snapback & nón phối lưới", ten:"Đội thoáng, chất đường phố.", mota:"Snapback lưỡi ngang cá tính. Nón phối lưới phía sau, thoáng khi đội lâu.", o:[
         { sp:["ms446","den"], nho:"Lưỡi ngang cá tính", link:"Xem nón snapback", url:"/non-snapback" },
-        { sp:["ms439","den"], nho:"Thoáng khi đội lâu", link:"Xem nón phối lưới", url:"/non-phoi-luoi" } ] },
+        { sp:["ms440","trang"], nho:"Thoáng khi đội lâu", link:"Xem nón phối lưới", url:"/non-phoi-luoi" } ] },
       { nho:"Nón dù & đặt theo yêu cầu", ten:"Nhẹ khi vận động, riêng cho nhóm.", mota:"Nón dù nhẹ, hợp khi chơi thể thao. Cần nón in, thêu logo cho công ty, lớp học hay sự kiện thì đặt riêng từ 5 nón.", o:[
         { sp:["ms431","trang"], nho:"Nhẹ và thoáng", link:"Xem nón dù", url:"/non-du" },
         { sp:["ms454","den"], nho:"Từ 5 đến 1.000 nón", link:"Đặt nón theo yêu cầu", url:"/dat-theo-yeu-cau" } ] }
